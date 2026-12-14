@@ -109,6 +109,229 @@
   .greeting.show{display:block;animation:dedIn .6s cubic-bezier(.2,1.1,.4,1);}
   .greeting b{color:#ffe9b0;}
 
+  /* ---- Modal de bienvenida / tarjeta destacada ---- */
+  .overlay{
+    position:fixed;
+    inset:0;
+    z-index:80;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+    background:rgba(3,14,9,.8);
+    -webkit-backdrop-filter:blur(5px);
+    backdrop-filter:blur(5px);
+    overflow-y:auto;
+  }
+  .overlay.show{display:flex;animation:ovIn .3s ease;}
+  @keyframes ovIn{from{opacity:0;}to{opacity:1;}}
+  .welcome-card{
+    position:relative;
+    width:100%;
+    max-width:392px;
+    margin:auto;
+    border-radius:22px;
+    border:2.5px solid transparent;
+    background:
+      linear-gradient(180deg,#12452e 0%,#071e14 100%) padding-box,
+      linear-gradient(115deg,#f2c14e 0%,#fff0c2 18%,#d9a52f 40%,#f7dd9c 60%,#d9a52f 80%,#f2c14e 100%) border-box;
+    padding:24px 20px 20px;
+    text-align:center;
+    box-shadow:0 26px 60px rgba(0,0,0,.65), inset 0 0 40px rgba(242,193,78,.12);
+    animation:cardIn .65s cubic-bezier(.2,1.1,.4,1);
+    overflow:hidden;
+  }
+  .welcome-card::before{
+    content:"";
+    position:absolute;
+    top:-70%;left:-80%;
+    width:45%;height:240%;
+    background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.22), rgba(255,255,255,0));
+    transform:rotate(18deg);
+    animation:sweep 4s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes cardIn{
+    0%{transform:translateY(28px) scale(.9);opacity:0;}
+    100%{transform:translateY(0) scale(1);opacity:1;}
+  }
+  .w-icon{
+    position:relative;
+    z-index:1;
+    display:inline-block;
+    font-size:46px;
+    line-height:1;
+    animation:twinkle 2.2s ease-in-out infinite;
+    filter:drop-shadow(0 0 10px rgba(242,193,78,.7));
+  }
+  .welcome-card h2{
+    position:relative;
+    z-index:1;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(21px,6vw,26px);
+    line-height:1.2;
+    margin:10px 0 6px;
+    color:var(--gold-soft);
+    text-shadow:0 2px 12px rgba(0,0,0,.5);
+  }
+  .w-msg{
+    position:relative;
+    z-index:1;
+    margin:0 0 15px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(15px,4.4vw,17.5px);
+    line-height:1.45;
+    color:var(--cream);
+    text-wrap:balance;
+  }
+  .w-msg b{
+    color:var(--gold);
+    text-shadow:0 0 12px rgba(242,193,78,.5);
+  }
+  .w-ask{
+    position:relative;
+    z-index:1;
+    display:none;
+    margin:0 0 14px;
+  }
+  .w-ask.show{display:block;}
+  .w-ask label{
+    display:block;
+    font-size:12px;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:7px;
+  }
+  .w-ask input{
+    width:100%;
+    min-height:52px;
+    border-radius:13px;
+    border:1.5px solid rgba(242,193,78,.55);
+    background:rgba(4,18,12,.88);
+    color:var(--cream);
+    font-size:17px;
+    padding:0 14px;
+    text-align:center;
+    outline:none;
+  }
+  .w-ask input:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(242,193,78,.25);
+  }
+  .w-actions{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .w-primary{
+    min-height:56px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(180deg,var(--gold),#d9a52f);
+    color:#3a2606;
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:.6px;
+    cursor:pointer;
+    touch-action:manipulation;
+    box-shadow:0 8px 20px rgba(242,193,78,.35);
+    transition:transform .12s ease;
+  }
+  .w-primary:active{transform:scale(.98);}
+  .w-skip{
+    min-height:46px;
+    border-radius:14px;
+    border:1.5px solid rgba(201,224,210,.35);
+    background:transparent;
+    color:var(--muted);
+    font-size:13.5px;
+    font-weight:600;
+    cursor:pointer;
+    touch-action:manipulation;
+    transition:transform .12s ease;
+  }
+  .w-skip:active{transform:scale(.98);}
+  .w-note{
+    position:relative;
+    z-index:1;
+    min-height:16px;
+    margin:9px 0 0;
+    font-size:12.5px;
+    color:#ffb3a8;
+  }
+  .w-sign{
+    position:relative;
+    z-index:1;
+    display:block;
+    margin-top:12px;
+    font-size:10.5px;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    color:rgba(247,221,156,.7);
+  }
+
+  /* ---- Panel de administrador (?admin=1) ---- */
+  .admin{
+    display:none;
+    flex-direction:column;
+    gap:9px;
+    border:1.5px dashed rgba(242,193,78,.45);
+    background:rgba(242,193,78,.06);
+    border-radius:16px;
+    padding:13px 14px;
+  }
+  .admin.show{display:flex;animation:dedIn .5s ease;}
+  .admin h3{
+    margin:0;
+    font-size:11px;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+  }
+  .admin input{
+    width:100%;
+    min-height:48px;
+    border-radius:12px;
+    border:1.5px solid rgba(242,193,78,.5);
+    background:rgba(4,18,12,.88);
+    color:var(--cream);
+    font-size:16px;
+    padding:0 13px;
+    outline:none;
+  }
+  .admin input:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(242,193,78,.22);
+  }
+  .admin-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .admin-btns button{
+    flex:1 1 150px;
+    min-height:48px;
+    border-radius:12px;
+    border:1.5px solid rgba(242,193,78,.5);
+    background:rgba(12,44,30,.95);
+    color:var(--gold-soft);
+    font-size:13.5px;
+    font-weight:700;
+    cursor:pointer;
+    touch-action:manipulation;
+    transition:transform .12s ease, border-color .18s ease, color .18s ease;
+  }
+  .admin-btns button:active{transform:scale(.97);}
+  .admin-btns button.ok{border-color:#7ddba0;color:#c9ffe0;}
+  .admin-note{
+    margin:0;
+    min-height:15px;
+    font-size:12px;
+    line-height:1.45;
+    color:var(--muted);
+    word-break:break-all;
+  }
+
   .wheel-wrap{
     position:relative;
     width:min(64vw,232px);
@@ -403,11 +626,35 @@
     .greeting.show{animation:none;}
     .dedication::after{animation:none;display:none;}
     .ded-top .star{animation:none;}
+    .welcome-card{animation:none;}
+    .welcome-card::before{animation:none;display:none;}
+    .w-icon{animation:none;}
+    .overlay.show{animation:none;}
+    .admin.show{animation:none;}
   }
 </style>
 </head>
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- ===== Modal de bienvenida / tarjeta de invitado ===== -->
+<div class="overlay" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="welcome-card">
+    <span class="w-icon" aria-hidden="true">🎄</span>
+    <h2 id="wTitle">¡Feliz Navidad!</h2>
+    <p class="w-msg" id="wMsg"></p>
+    <div class="w-ask" id="wAsk">
+      <label for="wName">Escribe tu nombre para tu tarjeta</label>
+      <input id="wName" type="text" placeholder="Ej. Carlos López" maxlength="24" autocomplete="given-name" enterkeyhint="go">
+    </div>
+    <p class="w-note" id="wNote" aria-live="polite"></p>
+    <div class="w-actions">
+      <button class="w-primary" id="wStart" type="button">Empezar a girar 🎁</button>
+      <button class="w-skip" id="wSkip" type="button">Continuar sin nombre</button>
+    </div>
+    <span class="w-sign">Con mis más sinceros buenos deseos, Bayron Abel</span>
+  </div>
+</div>
 
 <div class="app">
   <header>
@@ -451,6 +698,18 @@
     <button id="shareBtn" type="button" disabled>📲 Compartir</button>
   </div>
 
+  <!-- ===== Panel de administrador (solo ?admin=1) ===== -->
+  <section class="admin" id="adminPanel" aria-label="Panel de administrador">
+    <h3>⚙️ Modo administrador · Generador de enlaces personalizados</h3>
+    <label for="adminName" class="sub" style="margin:0;">Nombre del invitado</label>
+    <input id="adminName" type="text" placeholder="Ej. Elena Pinto" maxlength="40" autocomplete="off">
+    <div class="admin-btns">
+      <button id="adminCopy" type="button">🔗 Copiar enlace personalizado</button>
+      <button id="adminWa" type="button">💬 Enviar directo por WhatsApp</button>
+    </div>
+    <p class="admin-note" id="adminNote" aria-live="polite"></p>
+  </section>
+
   <footer>Hecha para reír un rato en buena compañía.<br><b>Con mis más sinceros buenos deseos — Bayron Abel</b><br>¡Feliz Navidad! 🎄</footer>
 </div>
 
@@ -491,19 +750,21 @@
   var CAT_LABEL = { retos: "Reto", brindis: "Brindis", propositos: "Propósito" };
 
   /* ---------------- Personalización por URL ---------------- */
-  function readRecipient() {
+  function readParam(key) {
     try {
-      var params = new URLSearchParams(window.location.search);
-      var raw = params.get("para") || params.get("nombre") || params.get("name") || "";
-      raw = String(raw).replace(/[<>{}"']/g, "").replace(/\s+/g, " ").trim();
-      if (raw.length > 24) raw = raw.slice(0, 24);
-      return raw;
+      var m = window.location.search.match(new RegExp("[?&]" + key + "=([^&]*)"));
+      if (!m) return "";
+      var val = decodeURIComponent(m[1].replace(/\+/g, " "));
+      val = String(val).replace(/[<>{}"']/g, "").replace(/\s+/g, " ").trim();
+      if (val.length > 24) val = val.slice(0, 24);
+      return val;
     } catch (e) {
       return "";
     }
   }
 
-  var recipient = readRecipient();
+  var recipient = readParam("para");
+  var isAdmin = readParam("admin") === "1";
 
   var AUTHOR = "Bayron Abel";
   var WISH = "Con mis más sinceros buenos deseos, " + AUTHOR;
@@ -1109,10 +1370,178 @@
 
   spinBtn.addEventListener("click", spin);
 
+  /* ---------------- Modal de bienvenida ---------------- */
+  var welcomeEl = document.getElementById("welcome");
+  var wTitle = document.getElementById("wTitle");
+  var wMsg = document.getElementById("wMsg");
+  var wAsk = document.getElementById("wAsk");
+  var wName = document.getElementById("wName");
+  var wNote = document.getElementById("wNote");
+  var wStart = document.getElementById("wStart");
+  var wSkip = document.getElementById("wSkip");
+  var askMode = false;
+
+  function sanitizeName(v, max) {
+    v = String(v || "").replace(/[<>{}"']/g, "").replace(/\s+/g, " ").trim();
+    if (max && v.length > max) v = v.slice(0, max);
+    return v;
+  }
+
+  function setRecipient(name) {
+    recipient = name;
+    renderGreeting();
+    resetCard();
+    if (name) {
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", buildLink(name) + (isAdmin ? "&admin=1" : ""));
+        }
+      } catch (e) {}
+    }
+  }
+
+  function openWelcome() {
+    askMode = !recipient;
+    wTitle.textContent = recipient ? greetingLine() : "¡Feliz Navidad!";
+    wMsg.textContent = "";
+    if (recipient) {
+      wMsg.appendChild(document.createTextNode(greetingLine() + " "));
+    } else {
+      wMsg.appendChild(document.createTextNode("Gira la ruleta navideña y descubre tu reto, brindis o propósito. "));
+    }
+    var wish = document.createElement("b");
+    wish.textContent = WISH + " 🎄";
+    wMsg.appendChild(wish);
+
+    wAsk.classList.toggle("show", askMode);
+    wStart.textContent = askMode ? "Aceptar y girar 🎅" : "Empezar a girar 🎁";
+    wNote.textContent = "";
+    wName.value = recipient || "";
+    welcomeEl.classList.add("show");
+    if (askMode) {
+      window.setTimeout(function () { wName.focus(); }, 350);
+    }
+  }
+
+  function closeWelcome() {
+    welcomeEl.classList.remove("show");
+    try { spinBtn.focus({ preventScroll: true }); } catch (e) { spinBtn.focus(); }
+  }
+
+  wStart.addEventListener("click", function () {
+    Sound.unlock();
+    Sound.click();
+    if (askMode) {
+      var v = sanitizeName(wName.value, 24);
+      if (!v) {
+        wNote.textContent = "Escribe tu nombre para personalizar tu tarjeta 🎅";
+        wName.focus();
+        return;
+      }
+      setRecipient(v);
+    }
+    closeWelcome();
+  });
+
+  wSkip.addEventListener("click", function () {
+    Sound.unlock();
+    Sound.click();
+    closeWelcome();
+  });
+
+  wName.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      wStart.click();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && welcomeEl.classList.contains("show")) {
+      closeWelcome();
+    }
+  });
+
+  /* ---------------- Panel de administrador (?admin=1) ---------------- */
+  var adminPanel = document.getElementById("adminPanel");
+  var adminName = document.getElementById("adminName");
+  var adminCopy = document.getElementById("adminCopy");
+  var adminWa = document.getElementById("adminWa");
+  var adminNote = document.getElementById("adminNote");
+
+  function baseUrl() {
+    return window.location.href.split("#")[0].split("?")[0];
+  }
+
+  function buildLink(name) {
+    return baseUrl() + "?para=" + encodeURIComponent(name);
+  }
+
+  function adminGuestName() {
+    return sanitizeName(adminName.value, 40);
+  }
+
+  function noteAdmin(txt) {
+    adminNote.textContent = txt;
+  }
+
+  adminCopy.addEventListener("click", function () {
+    Sound.unlock();
+    Sound.click();
+    var v = adminGuestName();
+    if (!v) {
+      noteAdmin("Escribe el nombre del invitado primero.");
+      adminName.focus();
+      return;
+    }
+    var link = buildLink(v);
+
+    function ok() {
+      adminCopy.classList.add("ok");
+      noteAdmin("✅ Enlace copiado: " + link);
+      window.setTimeout(function () { adminCopy.classList.remove("ok"); }, 1600);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(ok).catch(function () {
+        if (legacyCopy(link)) ok();
+        else noteAdmin("⚠️ No se pudo copiar. Enlace: " + link);
+      });
+    } else {
+      if (legacyCopy(link)) ok();
+      else noteAdmin("⚠️ No se pudo copiar. Enlace: " + link);
+    }
+  });
+
+  adminWa.addEventListener("click", function () {
+    Sound.unlock();
+    Sound.click();
+    var v = adminGuestName();
+    if (!v) {
+      noteAdmin("Escribe el nombre del invitado primero.");
+      adminName.focus();
+      return;
+    }
+    var link = buildLink(v);
+    var msg =
+      "🎄 ¡Feliz Navidad, " + v + "! 🎄\n\n" +
+      "Te invito a girar la Ruleta Navideña: descubre tu reto, brindis o propósito de esta Navidad.\n\n" +
+      "Entra aquí y gira la tuya:\n" + link + "\n\n" +
+      WISH + ".";
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+    noteAdmin("✅ Mensaje de invitación preparado para " + v + ".");
+  });
+
+  if (isAdmin) {
+    adminPanel.classList.add("show");
+    if (recipient) adminName.value = recipient;
+  }
+
   /* ---------------- Arranque ---------------- */
-  renderGreeting();
   resetCard();
+  renderGreeting();
   wheel.style.transform = "rotate(0deg)";
+  openWelcome();
 })();
 </script>
 </body>
