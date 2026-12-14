@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ruleta Navideña: Propósitos, Brindis y Retos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#071e14">
+<meta name="description" content="Gira la ruleta navideña y descubre tu reto, brindis o propósito. Con dedicatoria de Bayron Abel. Compártelo por WhatsApp con amigos y familia.">
+<meta property="og:title" content="Ruleta Navideña: Propósitos, Brindis y Retos">
+<meta property="og:description" content="Gira la ruleta, recibe tu reto navideño y mándalo por WhatsApp. Brindis, propósitos y retos para animar la reunión. Con mis más sinceros buenos deseos, Bayron Abel.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --green-950:#071e14;
+    --green-900:#0b2a1d;
+    --green-800:#10402c;
+    --green-700:#165a3c;
+    --red:#c0271f;
+    --red-dark:#8f1a14;
+    --gold:#f2c14e;
+    --gold-soft:#f7dd9c;
+    --cream:#fdf6e7;
+    --muted:#c9e0d2;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--cream);
+    background:
+      radial-gradient(110% 60% at 50% -10%, #17583a 0%, rgba(23,88,58,0) 60%),
+      radial-gradient(80% 50% at 50% 110%, #6d1712 0%, rgba(109,23,18,0) 65%),
+      linear-gradient(180deg,#0a2417 0%, #071e14 55%, #05150e 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    min-height:100dvh;
+    touch-action:manipulation;
+    overflow-x:hidden;
+  }
+  .app{
+    max-width:440px;
+    margin:0 auto;
+    min-height:100vh;
+    min-height:100dvh;
+    padding:14px 16px calc(22px + env(safe-area-inset-bottom));
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+  }
+  header{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding-top:env(safe-area-inset-top);
+  }
+  .titles{flex:1;min-width:0;}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(20px,6.2vw,25px);
+    line-height:1.15;
+    margin:0 0 4px;
+    letter-spacing:.2px;
+    color:var(--gold-soft);
+    text-shadow:0 2px 10px rgba(0,0,0,.55);
+  }
+  h1 span{color:var(--cream);}
+  .sub{
+    margin:0;
+    font-size:12.5px;
+    line-height:1.4;
+    color:var(--muted);
+  }
+  #muteBtn{
+    flex:0 0 auto;
+    width:52px;height:52px;
+    min-height:52px;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    background:linear-gradient(180deg,#14523a,#0a2a1c);
+    color:var(--gold-soft);
+    font-size:21px;
+    line-height:1;
+    cursor:pointer;
+    display:grid;place-items:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.45);
+    touch-action:manipulation;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  #muteBtn:active{transform:scale(.93);}
+  #muteBtn.off{border-color:#7d8f85;color:#9fb2a7;background:linear-gradient(180deg,#1a2b22,#0d1a13);}
+
+  /* ---- Saludo personalizado por URL ---- */
+  .greeting{
+    display:none;
+    margin:0;
+    text-align:center;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(15px,4.6vw,18.5px);
+    line-height:1.35;
+    color:var(--gold-soft);
+    text-shadow:0 2px 8px rgba(0,0,0,.5);
+    padding:9px 12px;
+    border-radius:14px;
+    border:1.5px dashed rgba(242,193,78,.55);
+    background:rgba(242,193,78,.08);
+  }
+  .greeting.show{display:block;animation:dedIn .6s cubic-bezier(.2,1.1,.4,1);}
+  .greeting b{color:#ffe9b0;}
+
+  .wheel-wrap{
+    position:relative;
+    width:min(64vw,232px);
+    aspect-ratio:1/1;
+    margin:4px auto 2px;
+    display:grid;
+    place-items:center;
+    flex:0 0 auto;
+  }
+  .pointer{
+    position:absolute;
+    top:-9px;left:50%;
+    transform:translateX(-50%);
+    width:0;height:0;
+    border-left:13px solid transparent;
+    border-right:13px solid transparent;
+    border-top:22px solid var(--gold);
+    z-index:6;
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));
+  }
+  .wheel{
+    width:100%;height:100%;
+    border-radius:50%;
+    border:7px solid var(--gold);
+    background:
+      radial-gradient(circle at center, rgba(0,0,0,0) 62%, rgba(0,0,0,.28) 63%, rgba(0,0,0,0) 72%),
+      repeating-conic-gradient(from 0deg,
+        var(--red) 0deg 15deg,
+        var(--green-800) 15deg 30deg);
+    box-shadow:
+      0 0 0 4px rgba(0,0,0,.35),
+      0 12px 30px rgba(0,0,0,.55),
+      inset 0 0 34px rgba(0,0,0,.55);
+    position:relative;
+    will-change:transform;
+  }
+  .wheel::after{
+    content:"";
+    position:absolute;inset:0;
+    border-radius:50%;
+    background:radial-gradient(circle at 32% 26%, rgba(255,255,255,.20), rgba(255,255,255,0) 55%);
+    pointer-events:none;
+  }
+  .hub{
+    position:absolute;
+    width:78px;height:78px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 28%, #1e7250, #06180f 78%);
+    border:3px solid var(--gold);
+    display:grid;place-items:center;
+    font-size:30px;
+    z-index:5;
+    box-shadow:0 6px 16px rgba(0,0,0,.6), inset 0 0 12px rgba(0,0,0,.7);
+  }
+
+  .card{
+    position:relative;
+    background:linear-gradient(180deg, rgba(22,90,60,.55), rgba(8,32,22,.92));
+    border:2px solid rgba(242,193,78,.55);
+    border-radius:18px;
+    padding:16px 15px;
+    min-height:118px;
+    display:grid;
+    place-items:center;
+    text-align:center;
+    box-shadow:0 8px 26px rgba(0,0,0,.42), inset 0 0 26px rgba(0,0,0,.32);
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;inset:0;
+    background:radial-gradient(90% 70% at 50% 0%, rgba(242,193,78,.14), rgba(242,193,78,0) 70%);
+    pointer-events:none;
+  }
+  .cat-tag{
+    position:absolute;
+    top:9px;left:50%;
+    transform:translateX(-50%);
+    font-size:10px;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--gold);
+    opacity:0;
+    transition:opacity .25s ease;
+  }
+  .cat-tag.show{opacity:.95;}
+  #result{
+    margin:8px 0 0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(16px,4.6vw,19.5px);
+    line-height:1.35;
+    color:var(--cream);
+    text-wrap:balance;
+    transition:opacity .12s linear;
+  }
+  #result.idle{
+    color:var(--muted);
+    font-family:"Segoe UI",system-ui,sans-serif;
+    font-size:14.5px;
+    font-style:normal;
+  }
+  #result.pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1);}
+  @keyframes pop{
+    0%{transform:scale(.72);opacity:.2;}
+    60%{transform:scale(1.08);}
+    100%{transform:scale(1);opacity:1;}
+  }
+
+  /* ---- Tarjeta de dedicatoria del autor ---- */
+  .dedication{
+    display:none;
+    position:relative;
+    overflow:hidden;
+    border-radius:18px;
+    border:2px solid transparent;
+    background:
+      linear-gradient(180deg, rgba(16,60,40,.96), rgba(7,25,17,.98)) padding-box,
+      linear-gradient(115deg, #f2c14e 0%, #fff0c2 18%, #d9a52f 38%, #f7dd9c 58%, #d9a52f 78%, #f2c14e 100%) border-box;
+    padding:14px 15px 16px;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.5), inset 0 0 30px rgba(242,193,78,.10);
+  }
+  .dedication.show{display:block;animation:dedIn .7s cubic-bezier(.2,1.1,.4,1);}
+  @keyframes dedIn{
+    0%{transform:translateY(16px) scale(.94);opacity:0;}
+    100%{transform:translateY(0) scale(1);opacity:1;}
+  }
+  .dedication::after{
+    content:"";
+    position:absolute;
+    top:-60%;left:-80%;
+    width:45%;height:220%;
+    background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.30), rgba(255,255,255,0));
+    transform:rotate(18deg);
+    animation:sweep 3.6s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes sweep{
+    0%{left:-80%;}
+    55%{left:130%;}
+    100%{left:130%;}
+  }
+  .ded-top{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    margin-bottom:6px;
+    font-size:20px;
+    position:relative;
+    z-index:1;
+  }
+  .ded-top .star{
+    display:inline-block;
+    font-size:19px;
+    animation:twinkle 1.9s ease-in-out infinite;
+    filter:drop-shadow(0 0 6px rgba(242,193,78,.85));
+  }
+  .ded-top .tree{font-size:26px;}
+  @keyframes twinkle{
+    0%,100%{transform:scale(1) rotate(-6deg);opacity:.85;}
+    50%{transform:scale(1.22) rotate(6deg);opacity:1;}
+  }
+  #dedMsg{
+    position:relative;
+    z-index:1;
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(15px,4.4vw,18px);
+    line-height:1.4;
+    color:var(--cream);
+    text-wrap:balance;
+  }
+  #dedMsg b{
+    color:var(--gold);
+    letter-spacing:.4px;
+    text-shadow:0 0 12px rgba(242,193,78,.55);
+  }
+  .ded-sign{
+    position:relative;
+    z-index:1;
+    display:block;
+    margin-top:7px;
+    font-size:10.5px;
+    letter-spacing:2.2px;
+    text-transform:uppercase;
+    color:rgba(247,221,156,.75);
+  }
+
+  .chips{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:2px 2px 4px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    flex:0 0 auto;
+    min-height:48px;
+    padding:0 16px;
+    border-radius:999px;
+    border:1.5px solid rgba(242,193,78,.45);
+    background:rgba(10,40,28,.75);
+    color:var(--muted);
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:.3px;
+    cursor:pointer;
+    touch-action:manipulation;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease;
+  }
+  .chip:active{transform:scale(.95);}
+  .chip[aria-pressed="true"]{
+    background:linear-gradient(180deg,var(--gold),#d9a52f);
+    border-color:var(--gold-soft);
+    color:#3a2606;
+    box-shadow:0 4px 14px rgba(242,193,78,.35);
+  }
+
+  #spinBtn{
+    min-height:64px;
+    width:100%;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(180deg,#d4342a,#96190f);
+    color:#fff8ea;
+    font-size:19px;
+    font-weight:800;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    cursor:pointer;
+    touch-action:manipulation;
+    box-shadow:0 8px 22px rgba(192,39,31,.42), inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .12s ease, box-shadow .12s ease, filter .2s ease;
+  }
+  #spinBtn:active{transform:translateY(2px) scale(.985);box-shadow:0 4px 12px rgba(192,39,31,.4);}
+  #spinBtn:disabled{filter:saturate(.5) brightness(.8);cursor:default;transform:none;}
+
+  .actions{display:flex;gap:10px;}
+  .actions button{
+    flex:1 1 0;
+    min-height:56px;
+    border-radius:14px;
+    border:1.5px solid rgba(242,193,78,.5);
+    background:rgba(12,44,30,.9);
+    color:var(--gold-soft);
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.4px;
+    cursor:pointer;
+    touch-action:manipulation;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    transition:transform .12s ease, background .18s ease, opacity .18s ease;
+  }
+  .actions button:active{transform:scale(.97);background:rgba(22,72,50,.95);}
+  .actions button:disabled{opacity:.42;cursor:default;transform:none;}
+  .actions button.ok{border-color:#7ddba0;color:#c9ffe0;}
+
+  footer{
+    margin-top:auto;
+    text-align:center;
+    font-size:11.5px;
+    line-height:1.5;
+    color:#8fb0a0;
+    padding-top:6px;
+  }
+  footer b{color:var(--gold-soft);font-weight:600;}
+
+  #confetti{
+    position:fixed;
+    inset:0;
+    width:100%;height:100%;
+    pointer-events:none;
+    z-index:60;
+  }
+
+  /* Escritorio */
+  @media (min-width:760px){
+    .app{max-width:460px;gap:15px;}
+    h1{font-size:27px;}
+    .wheel-wrap{width:250px;}
+    #spinBtn{font-size:20px;}
+    .actions button{font-size:15px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #result.pop{animation:none;}
+    .dedication.show{animation:none;}
+    .greeting.show{animation:none;}
+    .dedication::after{animation:none;display:none;}
+    .ded-top .star{animation:none;}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="app">
+  <header>
+    <div class="titles">
+      <h1>Ruleta Navideña<span>: brindis, retos y propósitos</span></h1>
+      <p class="sub">Gira, recibe tu suerte y mándala al grupo. Sin excusas y con mucho turrón.</p>
+    </div>
+    <button id="muteBtn" class="off" type="button" aria-label="Activar sonido" aria-pressed="false">🔇</button>
+  </header>
+
+  <p class="greeting" id="greeting" aria-live="polite"></p>
+
+  <div class="wheel-wrap">
+    <div class="pointer" aria-hidden="true"></div>
+    <div class="wheel" id="wheel" aria-hidden="true"></div>
+    <div class="hub" aria-hidden="true">🎄</div>
+  </div>
+
+  <div class="card">
+    <span class="cat-tag" id="catTag"></span>
+    <p id="result" class="idle" aria-live="polite">Toca <b>GIRAR</b> y descubre qué te toca esta Navidad.</p>
+  </div>
+
+  <div class="dedication" id="dedication" role="note" aria-label="Dedicatoria del autor">
+    <div class="ded-top" aria-hidden="true"><span class="star">⭐</span><span class="tree">🎄</span><span class="star">✨</span></div>
+    <p id="dedMsg"></p>
+    <span class="ded-sign">— Dedicatoria del autor —</span>
+  </div>
+
+  <div class="chips" role="group" aria-label="Filtrar por categoría">
+    <button class="chip" type="button" data-cat="todo" aria-pressed="true">Todo</button>
+    <button class="chip" type="button" data-cat="retos" aria-pressed="false">Retos</button>
+    <button class="chip" type="button" data-cat="brindis" aria-pressed="false">Brindis</button>
+    <button class="chip" type="button" data-cat="propositos" aria-pressed="false">Propósitos</button>
+  </div>
+
+  <button id="spinBtn" type="button">Girar la ruleta</button>
+
+  <div class="actions">
+    <button id="copyBtn" type="button" disabled>📋 Copiar resultado</button>
+    <button id="shareBtn" type="button" disabled>📲 Compartir</button>
+  </div>
+
+  <footer>Hecha para reír un rato en buena compañía.<br><b>Con mis más sinceros buenos deseos — Bayron Abel</b><br>¡Feliz Navidad! 🎄</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- Datos ---------------- */
+  var PHRASES = [
+    { t: "Te toca llevar el postre a la próxima reunión. Sin excusas y sin comprarlo en la gasolinera.", c: "retos" },
+    { t: "Canta el estribillo de «Noche de Paz» con voz de ópera, delante de todos.", c: "retos" },
+    { t: "Manda un audio de diez segundos imitando a Papá Noel pidiendo el wifi.", c: "retos" },
+    { t: "Cuenta tu peor anécdota navideña en veinte segundos. Cronómetro en marcha.", c: "retos" },
+    { t: "Baila «Jingle Bells» con la coreografía más ridícula que se te ocurra.", c: "retos" },
+    { t: "Escribe un poema de cuatro versos dedicado al turrón. Rima obligatoria.", c: "retos" },
+    { t: "Hazte una foto con algo rojo en la cabeza y súbela al chat del grupo.", c: "retos" },
+    { t: "Llama a alguien de tu familia y dile «¡Feliz Navidad!» con acento extranjero.", c: "retos" },
+    { t: "Brindis obligatorio en la próxima reunión. ¡Por los que faltan y por los que están!", c: "brindis" },
+    { t: "Levanta el vaso y brinda por la persona que más te hace reír. Dilo en alto.", c: "brindis" },
+    { t: "Brindis de quince segundos por el año que viene, sin repetir ni una palabra.", c: "brindis" },
+    { t: "Brinda por el postre: el verdadero protagonista de la cena.", c: "brindis" },
+    { t: "Brindis express: «¡Por nosotros, que ya nos aguantamos!».", c: "brindis" },
+    { t: "Brinda por la siesta de después de comer. Sagrada e irrenunciable.", c: "brindis" },
+    { t: "Brindis por quien lava los platos. Ese héroe sin capa.", c: "brindis" },
+    { t: "Brindis con lo que tengas a mano, aunque sea agua del grifo. Va por la familia.", c: "brindis" },
+    { t: "Propósito: aprender a decir «no» sin dar tres explicaciones.", c: "propositos" },
+    { t: "Propósito: llamar a tu abuela más de una vez al mes.", c: "propositos" },
+    { t: "Propósito: dejar el móvil en otra habitación durante la cena.", c: "propositos" },
+    { t: "Propósito: cocinar algo nuevo cada mes, aunque salga regular.", c: "propositos" },
+    { t: "Propósito: dormir más y quejarte menos.", c: "propositos" },
+    { t: "Propósito: mandar menos memes y más audios de voz.", c: "propositos" },
+    { t: "Propósito: caminar veinte minutos al día y no contarlo en redes.", c: "propositos" },
+    { t: "Propósito: ahorrar para un viaje y no gastarlo en chorradas.", c: "propositos" },
+    { t: "Propósito: regalar algo hecho a mano, aunque salga regular pero del corazón.", c: "propositos" },
+    { t: "Propósito: ver una película navideña vieja con la familia, sin móviles.", c: "propositos" }
+  ];
+
+  var CAT_LABEL = { retos: "Reto", brindis: "Brindis", propositos: "Propósito" };
+
+  /* ---------------- Personalización por URL ---------------- */
+  function readRecipient() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var raw = params.get("para") || params.get("nombre") || params.get("name") || "";
+      raw = String(raw).replace(/[<>{}"']/g, "").replace(/\s+/g, " ").trim();
+      if (raw.length > 24) raw = raw.slice(0, 24);
+      return raw;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  var recipient = readRecipient();
+
+  var AUTHOR = "Bayron Abel";
+  var WISH = "Con mis más sinceros buenos deseos, " + AUTHOR;
+
+  function greetingLine() {
+    return recipient ? "¡Feliz Navidad, " + recipient + "!" : "¡Feliz Navidad!";
+  }
+
+  function dedicationText() {
+    return (recipient ? "¡Feliz Navidad, " + recipient + "! " : "") + WISH;
+  }
+
+  /* ---------------- Refs ---------------- */
+  var wheel = document.getElementById("wheel");
+  var resultEl = document.getElementById("result");
+  var catTag = document.getElementById("catTag");
+  var spinBtn = document.getElementById("spinBtn");
+  var copyBtn = document.getElementById("copyBtn");
+  var shareBtn = document.getElementById("shareBtn");
+  var muteBtn = document.getElementById("muteBtn");
+  var greetingEl = document.getElementById("greeting");
+  var dedicationEl = document.getElementById("dedication");
+  var dedMsgEl = document.getElementById("dedMsg");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+
+  var filter = "todo";
+  var spinning = false;
+  var lastText = null;
+  var current = null;
+  var totalRot = 0;
+
+  var reduceMotion = false;
+  try {
+    reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {}
+
+  /* ---------------- Saludo inicial ---------------- */
+  function renderGreeting() {
+    if (!recipient) return;
+    greetingEl.textContent = "";
+    var line = document.createElement("span");
+    line.textContent = greetingLine() + " ";
+    greetingEl.appendChild(line);
+    var wish = document.createElement("b");
+    wish.textContent = WISH + " 🎄";
+    greetingEl.appendChild(wish);
+    greetingEl.classList.add("show");
+  }
+
+  /* ---------------- Tarjeta de dedicatoria ---------------- */
+  function renderDedication() {
+    dedMsgEl.textContent = "";
+    if (recipient) {
+      var hi = document.createElement("span");
+      hi.textContent = greetingLine() + " ";
+      dedMsgEl.appendChild(hi);
+    }
+    var mid = document.createElement("span");
+    mid.textContent = (recipient ? "" : "") + "Con mis más sinceros buenos deseos, ";
+    dedMsgEl.appendChild(mid);
+    var sig = document.createElement("b");
+    sig.textContent = AUTHOR;
+    dedMsgEl.appendChild(sig);
+    var star = document.createElement("span");
+    star.textContent = " ✨";
+    dedMsgEl.appendChild(star);
+    dedicationEl.classList.remove("show");
+    void dedicationEl.offsetWidth;
+    dedicationEl.classList.add("show");
+  }
+
+  /* ---------------- Audio (Web Audio API) ---------------- */
+  var Sound = {
+    ctx: null,
+    master: null,
+    musicGain: null,
+    sfxGain: null,
+    muted: true,
+    musicTimer: null,
+    booted: false,
+
+    init: function () {
+      if (this.ctx) return true;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      try {
+        this.ctx = new AC();
+      } catch (e) {
+        return false;
+      }
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.85;
+      this.master.connect(this.ctx.destination);
+
+      this.musicGain = this.ctx.createGain();
+      this.musicGain.gain.value = 0.15;
+      this.musicGain.connect(this.master);
+
+      this.sfxGain = this.ctx.createGain();
+      this.sfxGain.gain.value = 0.5;
+      this.sfxGain.connect(this.master);
+      return true;
+    },
+
+    unlock: function () {
+      if (!this.init()) return;
+      if (this.ctx.state === "suspended") {
+        this.ctx.resume().catch(function () {});
+      }
+      if (!this.booted) {
+        this.booted = true;
+        if (!this.muted) this.startMusic();
+      }
+    },
+
+    bell: function (freq, when, dur, gain, dest) {
+      var ctx = this.ctx;
+      if (!ctx) return;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(gain, when + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      g.connect(dest);
+
+      var o1 = ctx.createOscillator();
+      o1.type = "sine";
+      o1.frequency.setValueAtTime(freq, when);
+
+      var o2 = ctx.createOscillator();
+      o2.type = "triangle";
+      o2.frequency.setValueAtTime(freq * 2.004, when);
+      var g2 = ctx.createGain();
+      g2.gain.value = 0.3;
+      o2.connect(g2);
+      g2.connect(g);
+
+      var o3 = ctx.createOscillator();
+      o3.type = "sine";
+      o3.frequency.setValueAtTime(freq * 3.01, when);
+      var g3 = ctx.createGain();
+      g3.gain.value = 0.12;
+      o3.connect(g3);
+      g3.connect(g);
+
+      o1.connect(g);
+      o1.start(when);
+      o2.start(when);
+      o3.start(when);
+      var end = when + dur + 0.05;
+      o1.stop(end);
+      o2.stop(end);
+      o3.stop(end);
+    },
+
+    click: function () {
+      if (this.muted || !this.init()) return;
+      var ctx = this.ctx;
+      if (ctx.state === "suspended") ctx.resume().catch(function () {});
+      var t = ctx.currentTime;
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(1180, t);
+      o.frequency.exponentialRampToValueAtTime(760, t + 0.07);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.32, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      o.connect(g);
+      g.connect(this.sfxGain);
+      o.start(t);
+      o.stop(t + 0.11);
+    },
+
+    tick: function (progress) {
+      if (this.muted || !this.ctx) return;
+      var ctx = this.ctx;
+      var t = ctx.currentTime;
+      var f = 520 + progress * 900;
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = "square";
+      o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.1, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+      o.connect(g);
+      g.connect(this.sfxGain);
+      o.start(t);
+      o.stop(t + 0.06);
+    },
+
+    fanfare: function () {
+      if (this.muted || !this.init()) return;
+      var ctx = this.ctx;
+      if (ctx.state === "suspended") ctx.resume().catch(function () {});
+      var t = ctx.currentTime + 0.02;
+      var notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      for (var i = 0; i < notes.length; i++) {
+        this.bell(notes[i], t + i * 0.085, 0.55, 0.34, this.sfxGain);
+      }
+      this.bell(1567.98, t + 0.44, 0.9, 0.22, this.sfxGain);
+      this.bell(1046.5, t + 0.44, 1.1, 0.18, this.sfxGain);
+    },
+
+    MELODY: [
+      ["E4", 1], ["E4", 1], ["E4", 2],
+      ["E4", 1], ["E4", 1], ["E4", 2],
+      ["E4", 1], ["G4", 1], ["C4", 1.5], ["D4", 0.5], ["E4", 4],
+      ["F4", 1], ["F4", 1], ["F4", 1.5], ["F4", 0.5],
+      ["F4", 1], ["E4", 1], ["E4", 1], ["E4", 0.5], ["E4", 0.5],
+      ["E4", 1], ["D4", 1], ["D4", 1], ["E4", 1], ["D4", 2], ["G4", 2],
+      ["E4", 1], ["E4", 1], ["E4", 2],
+      ["E4", 1], ["E4", 1], ["E4", 2],
+      ["E4", 1], ["G4", 1], ["C4", 1.5], ["D4", 0.5], ["E4", 4],
+      ["F4", 1], ["F4", 1], ["F4", 1.5], ["F4", 0.5],
+      ["F4", 1], ["E4", 1], ["E4", 1], ["E4", 0.5], ["E4", 0.5],
+      ["G4", 1], ["G4", 1], ["F4", 1], ["D4", 1], ["C4", 4]
+    ],
+
+    NOTES: {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+      G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25
+    },
+
+    scheduleLoop: function () {
+      var self = this;
+      if (!this.ctx || this.muted) return;
+      var beat = 0.3;
+      var start = this.ctx.currentTime + 0.12;
+      var t = start;
+      var melody = this.MELODY;
+      for (var i = 0; i < melody.length; i++) {
+        var name = melody[i][0];
+        var beats = melody[i][1];
+        var dur = Math.min(beats * beat * 1.5, 0.75);
+        this.bell(this.NOTES[name], t, dur, 0.4, this.musicGain);
+        t += beats * beat;
+      }
+
+      /* Bajo suave de cajita musical, alineado al inicio de la melodía */
+      var bassNotes = [65.41, 65.41, 87.31, 65.41, 98.0, 65.41, 87.31, 98.0];
+      var barT = start;
+      var bar = 0;
+      while (barT < t) {
+        this.bell(bassNotes[bar % bassNotes.length], barT, beat * 4 * 0.85, 0.16, this.musicGain);
+        barT += beat * 4;
+        bar++;
+      }
+
+      var total = (t - this.ctx.currentTime) * 1000 + 700;
+      this.musicTimer = window.setTimeout(function () { self.scheduleLoop(); }, total);
+    },
+
+    startMusic: function () {
+      if (this.musicTimer) window.clearTimeout(this.musicTimer);
+      this.musicTimer = null;
+      if (!this.ctx) return;
+      if (this.ctx.state === "suspended") this.ctx.resume().catch(function () {});
+      this.scheduleLoop();
+    },
+
+    stopMusic: function () {
+      if (this.musicTimer) window.clearTimeout(this.musicTimer);
+      this.musicTimer = null;
+    },
+
+    setMuted: function (m) {
+      this.muted = m;
+      if (!this.init()) return;
+      if (m) {
+        this.stopMusic();
+        if (this.ctx.state === "running") this.ctx.suspend().catch(function () {});
+      } else {
+        if (this.ctx.state === "suspended") this.ctx.resume().catch(function () {});
+        this.startMusic();
+      }
+    }
+  };
+
+  /* ---------------- Confeti ---------------- */
+  var canvas = document.getElementById("confetti");
+  var cctx = canvas.getContext("2d");
+  var particles = [];
+  var rafId = null;
+
+  function sizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+
+  var COLORS = ["#f2c14e", "#f7dd9c", "#c0271f", "#e14b3c", "#2f9c6a", "#fdf6e7", "#8fd3ae"];
+
+  function burstConfetti() {
+    var w = window.innerWidth;
+    var count = w < 380 ? 80 : 130;
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: w / 2 + (Math.random() - 0.5) * w * 0.55,
+        y: window.innerHeight * 0.32 + (Math.random() - 0.5) * 60,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -Math.random() * 9 - 2.5,
+        size: 5 + Math.random() * 7,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.35,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        shape: Math.random() < 0.28 ? "circle" : "rect",
+        life: 1
+      });
+    }
+    if (!rafId) rafId = window.requestAnimationFrame(drawConfetti);
+  }
+
+  function drawConfetti() {
+    cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (var i = particles.length - 1; i >= 0; i--) {
+      var p = particles[i];
+      p.vy += 0.19;
+      p.vx *= 0.992;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life -= 0.0045;
+
+      if (p.y > window.innerHeight + 40 || p.life <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      cctx.save();
+      cctx.globalAlpha = Math.max(p.life, 0);
+      cctx.translate(p.x, p.y);
+      cctx.rotate(p.rot);
+      cctx.fillStyle = p.color;
+      if (p.shape === "circle") {
+        cctx.beginPath();
+        cctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+        cctx.fill();
+      } else {
+        cctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      }
+      cctx.restore();
+    }
+    if (particles.length) {
+      rafId = window.requestAnimationFrame(drawConfetti);
+    } else {
+      rafId = null;
+      cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+  }
+
+  /* ---------------- Lógica de la ruleta ---------------- */
+  function pool() {
+    if (filter === "todo") return PHRASES;
+    return PHRASES.filter(function (p) { return p.c === filter; });
+  }
+
+  function setResultText(txt, idle) {
+    resultEl.textContent = txt;
+    if (idle) {
+      resultEl.classList.add("idle");
+    } else {
+      resultEl.classList.remove("idle");
+    }
+  }
+
+  function idleText() {
+    if (recipient) {
+      return greetingLine() + " Toca GIRAR y descubre qué te toca esta Navidad.";
+    }
+    return "Toca GIRAR y descubre qué te toca esta Navidad.";
+  }
+
+  function resetCard() {
+    current = null;
+    catTag.classList.remove("show");
+    setResultText(idleText(), true);
+    copyBtn.disabled = true;
+    shareBtn.disabled = true;
+  }
+
+  function finishSpin(winner) {
+    spinning = false;
+    spinBtn.disabled = false;
+    spinBtn.textContent = "Girar la ruleta";
+    current = winner;
+    lastText = winner.t;
+    setResultText(winner.t, false);
+    catTag.textContent = CAT_LABEL[winner.c];
+    catTag.classList.add("show");
+    resultEl.classList.remove("pop");
+    void resultEl.offsetWidth;
+    resultEl.classList.add("pop");
+    renderDedication();
+    copyBtn.disabled = false;
+    shareBtn.disabled = false;
+    burstConfetti();
+    Sound.fanfare();
+    if (navigator.vibrate) {
+      try { navigator.vibrate([0, 40, 60, 40]); } catch (e) {}
+    }
+  }
+
+  function spin() {
+    if (spinning) return;
+    var list = pool();
+    if (!list.length) return;
+
+    Sound.unlock();
+    Sound.click();
+
+    spinning = true;
+    spinBtn.disabled = true;
+    spinBtn.textContent = "Girando…";
+    catTag.classList.remove("show");
+    copyBtn.disabled = true;
+    shareBtn.disabled = true;
+
+    var winner;
+    var guard = 0;
+    do {
+      winner = list[Math.floor(Math.random() * list.length)];
+      guard++;
+    } while (list.length > 1 && winner.t === lastText && guard < 40);
+
+    var duration = reduceMotion ? 1100 : 3250;
+    var wheelTime = reduceMotion ? 1.2 : 3.7;
+
+    totalRot += 1260 + Math.floor(Math.random() * 900);
+    wheel.style.transition = "transform " + wheelTime + "s cubic-bezier(.14,.86,.16,1)";
+    wheel.style.transform = "rotate(" + totalRot + "deg)";
+
+    var startedAt = performance.now();
+
+    function step() {
+      var elapsed = performance.now() - startedAt;
+      if (elapsed >= duration) {
+        finishSpin(winner);
+        return;
+      }
+      var p = elapsed / duration;
+      var sample = list[Math.floor(Math.random() * list.length)];
+      setResultText(sample.t, false);
+      Sound.tick(p);
+      var wait = 42 + Math.pow(p, 2.6) * 400;
+      window.setTimeout(step, wait);
+    }
+    step();
+  }
+
+  /* ---------------- Copiar / Compartir ---------------- */
+  function buildMessage() {
+    if (!current) return "";
+    var icon = current.c === "brindis" ? "🥂" : current.c === "retos" ? "🎯" : "✨";
+    var head = recipient ? greetingLine() + " 🎄" : "🎄 Ruleta Navideña";
+    var text =
+      head + "\n" +
+      CAT_LABEL[current.c] + ": «" + current.t + "»\n\n" +
+      WISH + " 🎄\n" +
+      "Gira la tuya y pásala. ¡Feliz Navidad!";
+    var link = shareLink();
+    if (link) text += "\n" + link;
+    return text;
+  }
+
+  function shareLink() {
+    try {
+      if (/^https?:$/.test(window.location.protocol)) return window.location.href;
+    } catch (e) {}
+    return "";
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function flashButton(btn, label) {
+    var original = btn.innerHTML;
+    btn.classList.add("ok");
+    btn.innerHTML = label;
+    window.setTimeout(function () {
+      btn.classList.remove("ok");
+      btn.innerHTML = original;
+    }, 1500);
+  }
+
+  copyBtn.addEventListener("click", function () {
+    if (!current) return;
+    Sound.unlock();
+    Sound.click();
+    var text = buildMessage();
+
+    function done(ok) {
+      if (ok) {
+        flashButton(copyBtn, "✅ ¡Copiado!");
+      } else {
+        flashButton(copyBtn, "⚠️ Selecciona y copia");
+        legacyCopy(text);
+      }
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        done(true);
+      }).catch(function () {
+        done(legacyCopy(text));
+      });
+    } else {
+      done(legacyCopy(text));
+    }
+  });
+
+  shareBtn.addEventListener("click", function () {
+    if (!current) return;
+    Sound.unlock();
+    Sound.click();
+    var text = buildMessage();
+    var title = recipient ? greetingLine() + " — Ruleta Navideña" : "Ruleta Navideña";
+
+    if (navigator.share) {
+      navigator.share({
+        title: title,
+        text: text
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+      });
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    }
+  });
+
+  /* ---------------- Filtros ---------------- */
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      if (spinning) return;
+      Sound.unlock();
+      Sound.click();
+      filter = chip.getAttribute("data-cat");
+      chips.forEach(function (c) {
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      lastText = null;
+      resetCard();
+    });
+  });
+
+  /* ---------------- Silencio ---------------- */
+  muteBtn.addEventListener("click", function () {
+    Sound.unlock();
+    var willMute = !Sound.muted;
+    Sound.setMuted(willMute);
+    muteBtn.textContent = willMute ? "🔇" : "🔊";
+    muteBtn.classList.toggle("off", willMute);
+    muteBtn.setAttribute("aria-pressed", willMute ? "false" : "true");
+    muteBtn.setAttribute("aria-label", willMute ? "Activar sonido" : "Silenciar sonido");
+    if (!willMute) Sound.click();
+  });
+
+  /* ---------------- Desbloqueo de audio ---------------- */
+  function firstTouch() {
+    Sound.unlock();
+  }
+  document.addEventListener("pointerdown", firstTouch, { once: true });
+  document.addEventListener("touchstart", firstTouch, { once: true, passive: true });
+  document.addEventListener("keydown", firstTouch, { once: true });
+
+  document.addEventListener("visibilitychange", function () {
+    if (!Sound.ctx) return;
+    if (document.hidden) {
+      Sound.stopMusic();
+    } else if (!Sound.muted && Sound.booted) {
+      Sound.startMusic();
+    }
+  });
+
+  /* ---------------- Bloqueo de zoom accidental ---------------- */
+  document.addEventListener("dblclick", function (e) {
+    e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("gesturestart", function (e) {
+    e.preventDefault();
+  });
+
+  spinBtn.addEventListener("click", spin);
+
+  /* ---------------- Arranque ---------------- */
+  renderGreeting();
+  resetCard();
+  wheel.style.transform = "rotate(0deg)";
+})();
+</script>
+</body>
+</html>
