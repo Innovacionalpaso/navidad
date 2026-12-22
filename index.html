@@ -30,14 +30,58 @@
     font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
     color:var(--cream);
     background:
-      radial-gradient(110% 60% at 50% -10%, #17583a 0%, rgba(23,88,58,0) 60%),
-      radial-gradient(80% 50% at 50% 110%, #6d1712 0%, rgba(109,23,18,0) 65%),
-      linear-gradient(180deg,#0a2417 0%, #071e14 55%, #05150e 100%);
+      radial-gradient(110% 55% at 50% -10%, rgba(26,102,66,.92) 0%, rgba(26,102,66,0) 60%),
+      radial-gradient(85% 50% at 50% 112%, rgba(150,28,20,.82) 0%, rgba(150,28,20,0) 62%),
+      radial-gradient(55% 42% at 12% 26%, rgba(242,193,78,.13), rgba(242,193,78,0) 70%),
+      radial-gradient(55% 42% at 88% 74%, rgba(192,39,31,.16), rgba(192,39,31,0) 70%),
+      linear-gradient(180deg,#0b2a4a 0%, #071c2e 42%, #051510 100%);
     background-attachment:fixed;
     min-height:100vh;
     min-height:100dvh;
     touch-action:manipulation;
     overflow-x:hidden;
+  }
+
+  /* ---- Fondo animado: nieve cayendo en dos capas ---- */
+  body::before,
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-repeat:repeat;
+    z-index:-3;
+  }
+  body::before{
+    background-size:260px 260px,260px 260px,260px 260px,260px 260px,260px 260px,260px 260px;
+    background-image:
+      radial-gradient(2.2px 2.2px at 30px 40px, rgba(255,255,255,.95), rgba(255,255,255,0) 65%),
+      radial-gradient(1.6px 1.6px at 130px 150px, rgba(255,255,255,.8), rgba(255,255,255,0) 65%),
+      radial-gradient(2.6px 2.6px at 210px 90px, rgba(255,255,255,.9), rgba(255,255,255,0) 65%),
+      radial-gradient(1.8px 1.8px at 70px 215px, rgba(255,255,255,.75), rgba(255,255,255,0) 65%),
+      radial-gradient(2.2px 2.2px at 235px 235px, rgba(255,255,255,.85), rgba(255,255,255,0) 65%),
+      radial-gradient(1.6px 1.6px at 175px 35px, rgba(255,255,255,.7), rgba(255,255,255,0) 65%);
+    animation:snowFallA 15s linear infinite;
+    opacity:.55;
+  }
+  body::after{
+    z-index:-2;
+    background-size:340px 340px,340px 340px,340px 340px,340px 340px;
+    background-image:
+      radial-gradient(1.4px 1.4px at 60px 80px, rgba(255,255,255,.7), rgba(255,255,255,0) 65%),
+      radial-gradient(1.2px 1.2px at 250px 200px, rgba(247,221,156,.75), rgba(247,221,156,0) 65%),
+      radial-gradient(1.5px 1.5px at 170px 310px, rgba(255,255,255,.65), rgba(255,255,255,0) 65%),
+      radial-gradient(1.3px 1.3px at 320px 60px, rgba(247,221,156,.7), rgba(247,221,156,0) 65%);
+    animation:snowFallB 27s linear infinite;
+    opacity:.45;
+  }
+  @keyframes snowFallA{
+    from{background-position:0 0,0 0,0 0,0 0,0 0,0 0;}
+    to{background-position:0 260px,0 260px,0 260px,0 260px,0 260px,0 260px;}
+  }
+  @keyframes snowFallB{
+    from{background-position:0 0,0 0,0 0,0 0;}
+    to{background-position:0 340px,0 340px,0 340px,0 340px;}
   }
   .app{
     max-width:440px;
@@ -511,16 +555,6 @@
     letter-spacing:.4px;
     text-shadow:0 0 12px rgba(242,193,78,.55);
   }
-  .ded-sign{
-    position:relative;
-    z-index:1;
-    display:block;
-    margin-top:7px;
-    font-size:10.5px;
-    letter-spacing:2.2px;
-    text-transform:uppercase;
-    color:rgba(247,221,156,.75);
-  }
 
   .chips{
     display:flex;
@@ -610,6 +644,13 @@
     pointer-events:none;
     z-index:60;
   }
+  #bgFx{
+    position:fixed;
+    inset:0;
+    width:100%;height:100%;
+    pointer-events:none;
+    z-index:-1;
+  }
 
   /* Escritorio */
   @media (min-width:760px){
@@ -631,11 +672,14 @@
     .w-icon{animation:none;}
     .overlay.show{animation:none;}
     .admin.show{animation:none;}
+    body::before,body::after{animation:none;}
   }
 </style>
 </head>
 <body>
+<canvas id="bgFx" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<audio id="bgMusic" src="Navidad Instrumental.mp3" loop preload="auto" aria-hidden="true"></audio>
 
 <!-- ===== Modal de bienvenida / tarjeta de invitado ===== -->
 <div class="overlay" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
@@ -660,9 +704,9 @@
   <header>
     <div class="titles">
       <h1>Ruleta Navideña<span>: brindis, retos y propósitos</span></h1>
-      <p class="sub">Gira, recibe tu suerte y mándala al grupo. Sin excusas y con mucho turrón.</p>
+      <p class="sub">Gira, recibe tu suerte y mándala al grupo. Sin excusas y con muchos pristiños.</p>
     </div>
-    <button id="muteBtn" class="off" type="button" aria-label="Activar sonido" aria-pressed="false">🔇</button>
+    <button id="muteBtn" type="button" aria-label="Silenciar sonido" aria-pressed="true">🔊</button>
   </header>
 
   <p class="greeting" id="greeting" aria-live="polite"></p>
@@ -681,7 +725,6 @@
   <div class="dedication" id="dedication" role="note" aria-label="Dedicatoria del autor">
     <div class="ded-top" aria-hidden="true"><span class="star">⭐</span><span class="tree">🎄</span><span class="star">✨</span></div>
     <p id="dedMsg"></p>
-    <span class="ded-sign">— Dedicatoria del autor —</span>
   </div>
 
   <div class="chips" role="group" aria-label="Filtrar por categoría">
@@ -719,14 +762,16 @@
 
   /* ---------------- Datos ---------------- */
   var PHRASES = [
-    { t: "Te toca llevar el postre a la próxima reunión. Sin excusas y sin comprarlo en la gasolinera.", c: "retos" },
+    { t: "Te toca llevar el postre a la próxima reunión. Sin excusas y sin comprarlo de camino.", c: "retos" },
     { t: "Canta el estribillo de «Noche de Paz» con voz de ópera, delante de todos.", c: "retos" },
     { t: "Manda un audio de diez segundos imitando a Papá Noel pidiendo el wifi.", c: "retos" },
-    { t: "Cuenta tu peor anécdota navideña en veinte segundos. Cronómetro en marcha.", c: "retos" },
+    { t: "Cuenta tu peor anécdota navideña en veinte segundos. ¡El cronómetro arranca ya!", c: "retos" },
     { t: "Baila «Jingle Bells» con la coreografía más ridícula que se te ocurra.", c: "retos" },
-    { t: "Escribe un poema de cuatro versos dedicado al turrón. Rima obligatoria.", c: "retos" },
+    { t: "Escribe un poema de cuatro versos dedicado a los pristiños. Rima obligatoria.", c: "retos" },
     { t: "Hazte una foto con algo rojo en la cabeza y súbela al chat del grupo.", c: "retos" },
-    { t: "Llama a alguien de tu familia y dile «¡Feliz Navidad!» con acento extranjero.", c: "retos" },
+    { t: "Llama a tu familiar más cercano o a un amigo o amiga y dile «¡Feliz Navidad!» con acento de otro país.", c: "retos" },
+    { t: "Baila un pasillo navideño en el salón, aunque no sepas ni un paso.", c: "retos" },
+    { t: "Cuenta una chistosería navideña y haz reír a toda la mesa.", c: "retos" },
     { t: "Brindis obligatorio en la próxima reunión. ¡Por los que faltan y por los que están!", c: "brindis" },
     { t: "Levanta el vaso y brinda por la persona que más te hace reír. Dilo en alto.", c: "brindis" },
     { t: "Brindis de quince segundos por el año que viene, sin repetir ni una palabra.", c: "brindis" },
@@ -734,17 +779,17 @@
     { t: "Brindis express: «¡Por nosotros, que ya nos aguantamos!».", c: "brindis" },
     { t: "Brinda por la siesta de después de comer. Sagrada e irrenunciable.", c: "brindis" },
     { t: "Brindis por quien lava los platos. Ese héroe sin capa.", c: "brindis" },
-    { t: "Brindis con lo que tengas a mano, aunque sea agua del grifo. Va por la familia.", c: "brindis" },
+    { t: "Brindis con lo que tengas a mano, aunque sea agua del grifo. Va por todos los buenos.", c: "brindis" },
     { t: "Propósito: aprender a decir «no» sin dar tres explicaciones.", c: "propositos" },
-    { t: "Propósito: llamar a tu abuela más de una vez al mes.", c: "propositos" },
-    { t: "Propósito: dejar el móvil en otra habitación durante la cena.", c: "propositos" },
-    { t: "Propósito: cocinar algo nuevo cada mes, aunque salga regular.", c: "propositos" },
+    { t: "Propósito: escribirle más seguido a tu familiar más cercano, aunque sea con un emoji.", c: "propositos" },
+    { t: "Propósito: dejar el celular en otra habitación durante la cena.", c: "propositos" },
+    { t: "Propósito: cocinar algo nuevo cada mes, aunque salga comido.", c: "propositos" },
     { t: "Propósito: dormir más y quejarte menos.", c: "propositos" },
     { t: "Propósito: mandar menos memes y más audios de voz.", c: "propositos" },
-    { t: "Propósito: caminar veinte minutos al día y no contarlo en redes.", c: "propositos" },
-    { t: "Propósito: ahorrar para un viaje y no gastarlo en chorradas.", c: "propositos" },
-    { t: "Propósito: regalar algo hecho a mano, aunque salga regular pero del corazón.", c: "propositos" },
-    { t: "Propósito: ver una película navideña vieja con la familia, sin móviles.", c: "propositos" }
+    { t: "Propósito: caminar veinte minutos al día y no contarlo en las redes.", c: "propositos" },
+    { t: "Propósito: ahorrar para un viaje y no gastarlo en bobadas.", c: "propositos" },
+    { t: "Propósito: regalar algo hecho a mano, aunque no salga perfecto pero sí del corazón.", c: "propositos" },
+    { t: "Propósito: ver una película navideña con los tuyos, todos sin celulares.", c: "propositos" }
   ];
 
   var CAT_LABEL = { retos: "Reto", brindis: "Brindis", propositos: "Propósito" };
@@ -836,13 +881,13 @@
     dedicationEl.classList.add("show");
   }
 
-  /* ---------------- Audio (Web Audio API) ---------------- */
+  /* ---------------- Audio (Web Audio API + MP3 de fondo) ---------------- */
   var Sound = {
     ctx: null,
     master: null,
     musicGain: null,
     sfxGain: null,
-    muted: true,
+    muted: false,
     musicTimer: null,
     booted: false,
 
@@ -870,13 +915,12 @@
     },
 
     unlock: function () {
-      if (!this.init()) return;
-      if (this.ctx.state === "suspended") {
+      if (this.init() && this.ctx.state === "suspended") {
         this.ctx.resume().catch(function () {});
       }
       if (!this.booted) {
         this.booted = true;
-        if (!this.muted) this.startMusic();
+        if (!this.muted) startMusic();
       }
     },
 
@@ -1018,7 +1062,7 @@
       this.musicTimer = window.setTimeout(function () { self.scheduleLoop(); }, total);
     },
 
-    startMusic: function () {
+    startSynth: function () {
       if (this.musicTimer) window.clearTimeout(this.musicTimer);
       this.musicTimer = null;
       if (!this.ctx) return;
@@ -1026,23 +1070,147 @@
       this.scheduleLoop();
     },
 
-    stopMusic: function () {
+    stopSynth: function () {
       if (this.musicTimer) window.clearTimeout(this.musicTimer);
       this.musicTimer = null;
     },
 
     setMuted: function (m) {
       this.muted = m;
-      if (!this.init()) return;
-      if (m) {
-        this.stopMusic();
-        if (this.ctx.state === "running") this.ctx.suspend().catch(function () {});
-      } else {
-        if (this.ctx.state === "suspended") this.ctx.resume().catch(function () {});
-        this.startMusic();
+      if (this.init()) {
+        if (m) {
+          if (this.ctx.state === "running") this.ctx.suspend().catch(function () {});
+        } else if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(function () {});
+        }
       }
+      if (m) stopMusic();
+      else startMusic();
     }
   };
+
+  /* ---------------- Música de fondo: "Navidad Instrumental.mp3" ---------------- */
+  var musicEl = document.getElementById("bgMusic");
+  var musicFailed = false;
+
+  if (musicEl) {
+    musicEl.volume = 0.6;
+    musicEl.addEventListener("error", function () {
+      /* Si falta el mp3, se usa la melodía sintetizada como respaldo */
+      musicFailed = true;
+    });
+  }
+
+  function startMusic() {
+    if (Sound.muted) return;
+    if (!musicEl || musicFailed) {
+      Sound.startSynth();
+      return;
+    }
+    if (musicEl.paused) {
+      var p = musicEl.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function () {
+          /* Autoplay bloqueado: se reintentará en la primera interacción */
+        });
+      }
+    }
+  }
+
+  function stopMusic() {
+    if (musicEl && !musicEl.paused) {
+      try { musicEl.pause(); } catch (e) {}
+    }
+    Sound.stopSynth();
+  }
+
+  /* ---------------- Fondo animado: luces navideñas ---------------- */
+  var bgCanvas = document.getElementById("bgFx");
+  var bgCtx = bgCanvas.getContext("2d");
+  var bgW = 0;
+  var bgH = 0;
+  var bgLights = [];
+  var bgSprites = [];
+
+  var LIGHT_RGB = ["242,193,78", "247,221,156", "225,75,60", "73,201,138", "253,246,231"];
+
+  function makeSprite(rgb) {
+    var s = document.createElement("canvas");
+    s.width = 64;
+    s.height = 64;
+    var c = s.getContext("2d");
+    var g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "rgba(" + rgb + ",1)");
+    g.addColorStop(0.35, "rgba(" + rgb + ",0.5)");
+    g.addColorStop(1, "rgba(" + rgb + ",0)");
+    c.fillStyle = g;
+    c.fillRect(0, 0, 64, 64);
+    return s;
+  }
+
+  function sizeBg() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    bgW = window.innerWidth;
+    bgH = window.innerHeight;
+    bgCanvas.width = Math.floor(bgW * dpr);
+    bgCanvas.height = Math.floor(bgH * dpr);
+    bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initBgLights();
+  }
+
+  function initBgLights() {
+    bgSprites = [];
+    for (var i = 0; i < LIGHT_RGB.length; i++) {
+      bgSprites.push(makeSprite(LIGHT_RGB[i]));
+    }
+    bgLights = [];
+    var count = bgW < 400 ? 18 : 26;
+    for (var j = 0; j < count; j++) {
+      var x = Math.random() * bgW;
+      /* Se evita en lo posible el centro para no afectar la lectura */
+      if (x > bgW * 0.32 && x < bgW * 0.68 && Math.random() < 0.65) {
+        x = x < bgW * 0.5 ? x * 0.35 : bgW - (bgW - x) * 0.35;
+      }
+      bgLights.push({
+        x: x,
+        y: Math.random() * bgH,
+        r: 4 + Math.random() * 9,
+        sprite: Math.floor(Math.random() * bgSprites.length),
+        base: 0.09 + Math.random() * 0.12,
+        amp: 0.07 + Math.random() * 0.13,
+        speed: 0.5 + Math.random() * 0.9,
+        phase: Math.random() * Math.PI * 2,
+        drift: 0.04 + Math.random() * 0.1
+      });
+    }
+  }
+
+  function drawBg(now) {
+    bgCtx.clearRect(0, 0, bgW, bgH);
+    var t = (now || 0) / 1000;
+    for (var i = 0; i < bgLights.length; i++) {
+      var L = bgLights[i];
+      var a = L.base + L.amp * Math.sin(t * L.speed + L.phase);
+      if (a < 0.02) a = 0.02;
+      if (a > 0.38) a = 0.38;
+      bgCtx.globalAlpha = a;
+      var d = L.r * 2;
+      bgCtx.drawImage(bgSprites[L.sprite], L.x - L.r, L.y - L.r, d, d);
+      if (!reduceMotion) {
+        L.y -= L.drift;
+        if (L.y < -20) {
+          L.y = bgH + 20;
+          L.x = Math.random() * bgW;
+        }
+      }
+    }
+    bgCtx.globalAlpha = 1;
+    if (!reduceMotion) window.requestAnimationFrame(drawBg);
+  }
+
+  sizeBg();
+  window.addEventListener("resize", sizeBg);
+  window.requestAnimationFrame(drawBg);
 
   /* ---------------- Confeti ---------------- */
   var canvas = document.getElementById("confetti");
@@ -1333,9 +1501,9 @@
 
   /* ---------------- Silencio ---------------- */
   muteBtn.addEventListener("click", function () {
-    Sound.unlock();
     var willMute = !Sound.muted;
     Sound.setMuted(willMute);
+    Sound.unlock();
     muteBtn.textContent = willMute ? "🔇" : "🔊";
     muteBtn.classList.toggle("off", willMute);
     muteBtn.setAttribute("aria-pressed", willMute ? "false" : "true");
@@ -1343,20 +1511,20 @@
     if (!willMute) Sound.click();
   });
 
-  /* ---------------- Desbloqueo de audio ---------------- */
+  /* ---------------- Desbloqueo de audio (primera interacción) ---------------- */
   function firstTouch() {
     Sound.unlock();
+    if (!Sound.muted) startMusic();
   }
   document.addEventListener("pointerdown", firstTouch, { once: true });
   document.addEventListener("touchstart", firstTouch, { once: true, passive: true });
   document.addEventListener("keydown", firstTouch, { once: true });
 
   document.addEventListener("visibilitychange", function () {
-    if (!Sound.ctx) return;
     if (document.hidden) {
-      Sound.stopMusic();
+      stopMusic();
     } else if (!Sound.muted && Sound.booted) {
-      Sound.startMusic();
+      startMusic();
     }
   });
 
@@ -1541,6 +1709,7 @@
   resetCard();
   renderGreeting();
   wheel.style.transform = "rotate(0deg)";
+  startMusic();
   openWelcome();
 })();
 </script>
