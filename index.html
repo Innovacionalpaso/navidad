@@ -83,6 +83,74 @@
     from{background-position:0 0,0 0,0 0,0 0;}
     to{background-position:0 340px,0 340px,0 340px,0 340px;}
   }
+
+  /* ---- Santa Claus en trineo con renos (ilustración SVG) ---- */
+  .santa{
+    position:fixed;
+    top:7%;
+    left:0;
+    z-index:-1;
+    width:min(350px,86vw);
+    pointer-events:none;
+    filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));
+    animation:santaCross 30s linear infinite;
+    will-change:transform;
+  }
+  .santa-svg{
+    display:block;
+    width:100%;
+    height:auto;
+    overflow:visible;
+  }
+  /* Ondulación suave de todo el conjunto (subida y bajada) */
+  .santa-fly{
+    transform-box:view-box;
+    transform-origin:50% 55%;
+    animation:santaBob 3.6s ease-in-out infinite;
+  }
+  /* Balanceo del grupo de renos */
+  .santa .deer-hop{
+    animation:deerHop .5s ease-in-out infinite;
+  }
+  /* Galope de las patas de los renos */
+  .santa .leg{
+    fill:none;
+    stroke-linecap:round;
+    transform-box:fill-box;
+    transform-origin:50% 0;
+    animation:gallopA .5s ease-in-out infinite;
+  }
+  .santa .leg-back{animation-name:gallopB;}
+  .santa .leg-far{animation-delay:-.25s;opacity:.72;}
+  .santa-two{
+    top:20%;
+    width:min(275px,68vw);
+    opacity:.85;
+    animation-duration:44s;
+    animation-delay:-22s;
+  }
+  .santa-two .santa-fly{animation-delay:-1.8s;}
+  .santa-two .deer-hop{animation-delay:-.12s;}
+  @keyframes santaCross{
+    from{transform:translateX(-170px);}
+    to{transform:translateX(calc(100vw + 170px));}
+  }
+  @keyframes santaBob{
+    0%,100%{transform:translateY(0) rotate(-1.6deg);}
+    50%{transform:translateY(-16px) rotate(1.6deg);}
+  }
+  @keyframes deerHop{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-3px);}
+  }
+  @keyframes gallopA{
+    0%,100%{transform:rotate(24deg);}
+    50%{transform:rotate(-20deg);}
+  }
+  @keyframes gallopB{
+    0%,100%{transform:rotate(-20deg);}
+    50%{transform:rotate(24deg);}
+  }
   .app{
     max-width:440px;
     margin:0 auto;
@@ -626,6 +694,13 @@
   .actions button:active{transform:scale(.97);background:rgba(22,72,50,.95);}
   .actions button:disabled{opacity:.42;cursor:default;transform:none;}
   .actions button.ok{border-color:#7ddba0;color:#c9ffe0;}
+  .wa-ico{
+    width:19px;
+    height:19px;
+    flex:0 0 auto;
+    color:#25d366;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));
+  }
 
   footer{
     margin-top:auto;
@@ -673,13 +748,275 @@
     .overlay.show{animation:none;}
     .admin.show{animation:none;}
     body::before,body::after{animation:none;}
+    .santa{display:none;}
   }
 </style>
 </head>
 <body>
 <canvas id="bgFx" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<audio id="bgMusic" src="Navidad Instrumental.mp3" loop preload="auto" aria-hidden="true"></audio>
+<audio id="bgMusic" src="Navidad_Instrumental.ogg" loop preload="auto" aria-hidden="true"></audio>
+
+<!-- ===== Santa Claus cruzando el cielo en su trineo con los renos (SVG) ===== -->
+<div class="santa" aria-hidden="true">
+  <svg class="santa-svg" viewBox="0 0 380 130" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <g class="santa-fly">
+      <!-- Estela de chispas doradas -->
+      <g fill="#f2c14e">
+        <path d="M30,64 l2.4,5 5,2.4 -5,2.4 -2.4,5 -2.4,-5 -5,-2.4 5,-2.4 Z" opacity=".95"/>
+        <circle cx="10" cy="46" r="2.4" opacity=".85"/>
+        <circle cx="26" cy="28" r="1.6" opacity=".7"/>
+        <circle cx="6" cy="92" r="2" opacity=".6"/>
+        <circle cx="42" cy="106" r="1.5" opacity=".55"/>
+      </g>
+      <!-- Riendas -->
+      <g fill="none" stroke="#5b3a1e" stroke-width="2.4" stroke-linecap="round">
+        <path d="M138,58 C178,48 214,50 240,66"/>
+        <path d="M138,65 C178,57 216,58 241,72"/>
+        <path d="M242,72 C274,66 302,60 328,57"/>
+      </g>
+      <!-- RENO DELANTERO (más lejos, nariz roja) -->
+      <g transform="translate(276,48) scale(.94)">
+        <g class="deer-hop">
+          <g class="leg leg-front leg-far" stroke="#6b4423" stroke-width="5.5">
+            <path d="M42,32 L45,44 L49,54"/>
+            <path d="M49,54 L53,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <g class="leg leg-back leg-far" stroke="#6b4423" stroke-width="5.5">
+            <path d="M10,32 L7,44 L3,54"/>
+            <path d="M3,54 L-1,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <path d="M4,12 C-2,9 -3,4 -1,0" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M48,8 C54,0 62,-6 70,-8 L78,2 C70,6 62,14 56,22 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2,18 C2,8 12,2 26,2 C42,2 55,9 57,19 C59,29 51,36 36,36 C17,36 2,29 2,18 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="2"/>
+          <ellipse cx="74" cy="-6" rx="10" ry="7.5" fill="#a06a3c" stroke="#6b4423" stroke-width="2"/>
+          <path d="M66,-12 C62,-18 64,-23 68,-21 C71,-19 71,-14 70,-11 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="1.6"/>
+          <path d="M82,-9 C90,-9 96,-5 96,-1 C96,3 90,5 84,4 L76,2 Z" fill="#c98d5a" stroke="#6b4423" stroke-width="1.6"/>
+          <circle cx="94" cy="-1" r="3" fill="#e23b2e"/>
+          <circle cx="74" cy="-8" r="1.8" fill="#2b1a0e"/>
+          <g fill="none" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round">
+            <path d="M70,-13 C68,-22 64,-27 58,-30"/>
+            <path d="M68,-20 C62,-21 57,-20 53,-17"/>
+            <path d="M66,-25 C64,-31 66,-35 70,-37"/>
+            <path d="M75,-13 C77,-22 81,-27 87,-29"/>
+            <path d="M78,-21 C83,-22 87,-20 90,-17"/>
+            <path d="M80,-25 C82,-31 80,-35 76,-37"/>
+          </g>
+          <path d="M52,4 C58,12 58,24 52,32" fill="none" stroke="#c0271f" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="55" cy="9" r="2.6" fill="#f2c14e"/>
+          <g class="leg leg-front" stroke="#a06a3c" stroke-width="5.5">
+            <path d="M46,32 L49,44 L53,54"/>
+            <path d="M53,54 L57,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <g class="leg leg-back" stroke="#a06a3c" stroke-width="5.5">
+            <path d="M14,32 L11,44 L8,54"/>
+            <path d="M8,54 L4,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+        </g>
+      </g>
+      <!-- RENO TRASERO (junto al trineo) -->
+      <g transform="translate(182,58)">
+        <g class="deer-hop">
+          <g class="leg leg-front leg-far" stroke="#6b4423" stroke-width="5.5">
+            <path d="M42,32 L45,44 L49,54"/>
+            <path d="M49,54 L53,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <g class="leg leg-back leg-far" stroke="#6b4423" stroke-width="5.5">
+            <path d="M10,32 L7,44 L3,54"/>
+            <path d="M3,54 L-1,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <path d="M4,12 C-2,9 -3,4 -1,0" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M48,8 C54,0 62,-6 70,-8 L78,2 C70,6 62,14 56,22 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2,18 C2,8 12,2 26,2 C42,2 55,9 57,19 C59,29 51,36 36,36 C17,36 2,29 2,18 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="2"/>
+          <ellipse cx="74" cy="-6" rx="10" ry="7.5" fill="#a06a3c" stroke="#6b4423" stroke-width="2"/>
+          <path d="M66,-12 C62,-18 64,-23 68,-21 C71,-19 71,-14 70,-11 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="1.6"/>
+          <path d="M82,-9 C90,-9 96,-5 96,-1 C96,3 90,5 84,4 L76,2 Z" fill="#c98d5a" stroke="#6b4423" stroke-width="1.6"/>
+          <circle cx="94" cy="-1" r="3" fill="#4a2c14"/>
+          <circle cx="74" cy="-8" r="1.8" fill="#2b1a0e"/>
+          <g fill="none" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round">
+            <path d="M70,-13 C68,-22 64,-27 58,-30"/>
+            <path d="M68,-20 C62,-21 57,-20 53,-17"/>
+            <path d="M66,-25 C64,-31 66,-35 70,-37"/>
+            <path d="M75,-13 C77,-22 81,-27 87,-29"/>
+            <path d="M78,-21 C83,-22 87,-20 90,-17"/>
+            <path d="M80,-25 C82,-31 80,-35 76,-37"/>
+          </g>
+          <path d="M52,4 C58,12 58,24 52,32" fill="none" stroke="#c0271f" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="55" cy="9" r="2.6" fill="#f2c14e"/>
+          <g class="leg leg-front" stroke="#a06a3c" stroke-width="5.5">
+            <path d="M46,32 L49,44 L53,54"/>
+            <path d="M53,54 L57,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <g class="leg leg-back" stroke="#a06a3c" stroke-width="5.5">
+            <path d="M14,32 L11,44 L8,54"/>
+            <path d="M8,54 L4,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+        </g>
+      </g>
+      <!-- TRINEO DECORADO CON SANTA CLAUS -->
+      <g class="sleigh">
+        <rect x="40" y="40" width="16" height="16" rx="2" fill="#2f9c6a" stroke="#1f7a50" stroke-width="1.6"/>
+        <path d="M48,40 L48,56 M40,48 L56,48" stroke="#f2c14e" stroke-width="2.4"/>
+        <path d="M28,94 C21,76 25,58 40,54 C45,49 56,49 61,54 C73,58 75,77 68,94 Z" fill="#8a5a2b" stroke="#6b4423" stroke-width="2"/>
+        <path d="M41,54 C47,50 55,50 61,54" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+        <path d="M64,98 C60,72 68,50 88,48 C106,46 116,60 114,98 Z" fill="#d4342a" stroke="#a5231a" stroke-width="2"/>
+        <path d="M105,52 C111,58 115,76 114,98 L105,98 C104,80 101,60 99,52 Z" fill="#fdf6e7"/>
+        <rect x="65" y="74" width="49" height="11" fill="#171717"/>
+        <rect x="84" y="76" width="13" height="7" rx="1.5" fill="#f2c14e"/>
+        <circle cx="90" cy="38" r="12" fill="#ffd9b6" stroke="#e8b98f" stroke-width="1.6"/>
+        <circle cx="101" cy="41" r="3" fill="#ffd9b6" stroke="#e8b98f" stroke-width="1.2"/>
+        <circle cx="97" cy="37" r="1.8" fill="#2b1a0e"/>
+        <path d="M77,40 C73,54 80,68 92,66 C105,64 111,53 108,41 C104,48 97,52 89,50 C83,48 78,45 77,40 Z" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.4"/>
+        <path d="M87,44 C92,39 101,39 106,44 C101,49 92,49 87,44 Z" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.2"/>
+        <path d="M77,26 C73,12 63,4 51,7 C42,10 39,20 46,26 C56,21 68,22 77,26 Z" fill="#d4342a" stroke="#a5231a" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="91" cy="27" rx="16" ry="6.5" fill="#fdf6e7" stroke="#e6e6e6" stroke-width="1.4"/>
+        <circle cx="45" cy="23" r="6" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.4"/>
+        <path d="M20,56 C52,86 104,90 150,64 L156,70 C154,92 140,104 112,104 L44,104 C26,104 16,92 18,74 C18,66 18,60 20,56 Z" fill="#c0271f" stroke="#8f1a14" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M22,58 C54,86 104,90 148,66" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#f2c14e">
+          <circle cx="52" cy="96" r="2.4"/>
+          <circle cx="76" cy="99" r="2.4"/>
+          <circle cx="100" cy="100" r="2.4"/>
+          <circle cx="124" cy="96" r="2.4"/>
+          <circle cx="27" cy="72" r="2.8"/>
+        </g>
+        <path d="M16,114 C48,123 118,123 156,113 C167,110 169,100 161,98" fill="none" stroke="#f2c14e" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M46,104 L44,115" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M108,104 L112,116" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M104,56 C116,52 128,55 137,60" fill="none" stroke="#d4342a" stroke-width="11" stroke-linecap="round"/>
+        <path d="M132,55 L138,66" stroke="#fdf6e7" stroke-width="7" stroke-linecap="round"/>
+        <path d="M135,55 C142,54 146,58 146,63 C146,68 141,70 136,67 C133,65 132,58 135,55 Z" fill="#d4342a" stroke="#a5231a" stroke-width="1.8"/>
+      </g>
+    </g>
+  </svg>
+</div>
+<div class="santa santa-two" aria-hidden="true">
+  <svg class="santa-svg" viewBox="0 0 380 130" xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <g class="santa-fly">
+      <g fill="#f2c14e">
+        <path d="M30,64 l2.4,5 5,2.4 -5,2.4 -2.4,5 -2.4,-5 -5,-2.4 5,-2.4 Z" opacity=".95"/>
+        <circle cx="10" cy="46" r="2.4" opacity=".85"/>
+        <circle cx="26" cy="28" r="1.6" opacity=".7"/>
+        <circle cx="6" cy="92" r="2" opacity=".6"/>
+        <circle cx="42" cy="106" r="1.5" opacity=".55"/>
+      </g>
+      <g fill="none" stroke="#5b3a1e" stroke-width="2.4" stroke-linecap="round">
+        <path d="M138,58 C178,48 214,50 240,66"/>
+        <path d="M138,65 C178,57 216,58 241,72"/>
+        <path d="M242,72 C274,66 302,60 328,57"/>
+      </g>
+      <g transform="translate(276,48) scale(.94)">
+        <g class="deer-hop">
+          <g class="leg leg-front leg-far" stroke="#6b4423" stroke-width="5.5">
+            <path d="M42,32 L45,44 L49,54"/>
+            <path d="M49,54 L53,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <g class="leg leg-back leg-far" stroke="#6b4423" stroke-width="5.5">
+            <path d="M10,32 L7,44 L3,54"/>
+            <path d="M3,54 L-1,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <path d="M4,12 C-2,9 -3,4 -1,0" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M48,8 C54,0 62,-6 70,-8 L78,2 C70,6 62,14 56,22 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2,18 C2,8 12,2 26,2 C42,2 55,9 57,19 C59,29 51,36 36,36 C17,36 2,29 2,18 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="2"/>
+          <ellipse cx="74" cy="-6" rx="10" ry="7.5" fill="#a06a3c" stroke="#6b4423" stroke-width="2"/>
+          <path d="M66,-12 C62,-18 64,-23 68,-21 C71,-19 71,-14 70,-11 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="1.6"/>
+          <path d="M82,-9 C90,-9 96,-5 96,-1 C96,3 90,5 84,4 L76,2 Z" fill="#c98d5a" stroke="#6b4423" stroke-width="1.6"/>
+          <circle cx="94" cy="-1" r="3" fill="#e23b2e"/>
+          <circle cx="74" cy="-8" r="1.8" fill="#2b1a0e"/>
+          <g fill="none" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round">
+            <path d="M70,-13 C68,-22 64,-27 58,-30"/>
+            <path d="M68,-20 C62,-21 57,-20 53,-17"/>
+            <path d="M66,-25 C64,-31 66,-35 70,-37"/>
+            <path d="M75,-13 C77,-22 81,-27 87,-29"/>
+            <path d="M78,-21 C83,-22 87,-20 90,-17"/>
+            <path d="M80,-25 C82,-31 80,-35 76,-37"/>
+          </g>
+          <path d="M52,4 C58,12 58,24 52,32" fill="none" stroke="#c0271f" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="55" cy="9" r="2.6" fill="#f2c14e"/>
+          <g class="leg leg-front" stroke="#a06a3c" stroke-width="5.5">
+            <path d="M46,32 L49,44 L53,54"/>
+            <path d="M53,54 L57,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <g class="leg leg-back" stroke="#a06a3c" stroke-width="5.5">
+            <path d="M14,32 L11,44 L8,54"/>
+            <path d="M8,54 L4,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(182,58)">
+        <g class="deer-hop">
+          <g class="leg leg-front leg-far" stroke="#6b4423" stroke-width="5.5">
+            <path d="M42,32 L45,44 L49,54"/>
+            <path d="M49,54 L53,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <g class="leg leg-back leg-far" stroke="#6b4423" stroke-width="5.5">
+            <path d="M10,32 L7,44 L3,54"/>
+            <path d="M3,54 L-1,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <path d="M4,12 C-2,9 -3,4 -1,0" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M48,8 C54,0 62,-6 70,-8 L78,2 C70,6 62,14 56,22 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M2,18 C2,8 12,2 26,2 C42,2 55,9 57,19 C59,29 51,36 36,36 C17,36 2,29 2,18 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="2"/>
+          <ellipse cx="74" cy="-6" rx="10" ry="7.5" fill="#a06a3c" stroke="#6b4423" stroke-width="2"/>
+          <path d="M66,-12 C62,-18 64,-23 68,-21 C71,-19 71,-14 70,-11 Z" fill="#a06a3c" stroke="#6b4423" stroke-width="1.6"/>
+          <path d="M82,-9 C90,-9 96,-5 96,-1 C96,3 90,5 84,4 L76,2 Z" fill="#c98d5a" stroke="#6b4423" stroke-width="1.6"/>
+          <circle cx="94" cy="-1" r="3" fill="#4a2c14"/>
+          <circle cx="74" cy="-8" r="1.8" fill="#2b1a0e"/>
+          <g fill="none" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round">
+            <path d="M70,-13 C68,-22 64,-27 58,-30"/>
+            <path d="M68,-20 C62,-21 57,-20 53,-17"/>
+            <path d="M66,-25 C64,-31 66,-35 70,-37"/>
+            <path d="M75,-13 C77,-22 81,-27 87,-29"/>
+            <path d="M78,-21 C83,-22 87,-20 90,-17"/>
+            <path d="M80,-25 C82,-31 80,-35 76,-37"/>
+          </g>
+          <path d="M52,4 C58,12 58,24 52,32" fill="none" stroke="#c0271f" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="55" cy="9" r="2.6" fill="#f2c14e"/>
+          <g class="leg leg-front" stroke="#a06a3c" stroke-width="5.5">
+            <path d="M46,32 L49,44 L53,54"/>
+            <path d="M53,54 L57,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+          <g class="leg leg-back" stroke="#a06a3c" stroke-width="5.5">
+            <path d="M14,32 L11,44 L8,54"/>
+            <path d="M8,54 L4,56" stroke="#3a2414" stroke-width="5"/>
+          </g>
+        </g>
+      </g>
+      <g class="sleigh">
+        <rect x="40" y="40" width="16" height="16" rx="2" fill="#2f9c6a" stroke="#1f7a50" stroke-width="1.6"/>
+        <path d="M48,40 L48,56 M40,48 L56,48" stroke="#f2c14e" stroke-width="2.4"/>
+        <path d="M28,94 C21,76 25,58 40,54 C45,49 56,49 61,54 C73,58 75,77 68,94 Z" fill="#8a5a2b" stroke="#6b4423" stroke-width="2"/>
+        <path d="M41,54 C47,50 55,50 61,54" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+        <path d="M64,98 C60,72 68,50 88,48 C106,46 116,60 114,98 Z" fill="#d4342a" stroke="#a5231a" stroke-width="2"/>
+        <path d="M105,52 C111,58 115,76 114,98 L105,98 C104,80 101,60 99,52 Z" fill="#fdf6e7"/>
+        <rect x="65" y="74" width="49" height="11" fill="#171717"/>
+        <rect x="84" y="76" width="13" height="7" rx="1.5" fill="#f2c14e"/>
+        <circle cx="90" cy="38" r="12" fill="#ffd9b6" stroke="#e8b98f" stroke-width="1.6"/>
+        <circle cx="101" cy="41" r="3" fill="#ffd9b6" stroke="#e8b98f" stroke-width="1.2"/>
+        <circle cx="97" cy="37" r="1.8" fill="#2b1a0e"/>
+        <path d="M77,40 C73,54 80,68 92,66 C105,64 111,53 108,41 C104,48 97,52 89,50 C83,48 78,45 77,40 Z" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.4"/>
+        <path d="M87,44 C92,39 101,39 106,44 C101,49 92,49 87,44 Z" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.2"/>
+        <path d="M77,26 C73,12 63,4 51,7 C42,10 39,20 46,26 C56,21 68,22 77,26 Z" fill="#d4342a" stroke="#a5231a" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="91" cy="27" rx="16" ry="6.5" fill="#fdf6e7" stroke="#e6e6e6" stroke-width="1.4"/>
+        <circle cx="45" cy="23" r="6" fill="#ffffff" stroke="#e6e6e6" stroke-width="1.4"/>
+        <path d="M20,56 C52,86 104,90 150,64 L156,70 C154,92 140,104 112,104 L44,104 C26,104 16,92 18,74 C18,66 18,60 20,56 Z" fill="#c0271f" stroke="#8f1a14" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M22,58 C54,86 104,90 148,66" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#f2c14e">
+          <circle cx="52" cy="96" r="2.4"/>
+          <circle cx="76" cy="99" r="2.4"/>
+          <circle cx="100" cy="100" r="2.4"/>
+          <circle cx="124" cy="96" r="2.4"/>
+          <circle cx="27" cy="72" r="2.8"/>
+        </g>
+        <path d="M16,114 C48,123 118,123 156,113 C167,110 169,100 161,98" fill="none" stroke="#f2c14e" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M46,104 L44,115" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M108,104 L112,116" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M104,56 C116,52 128,55 137,60" fill="none" stroke="#d4342a" stroke-width="11" stroke-linecap="round"/>
+        <path d="M132,55 L138,66" stroke="#fdf6e7" stroke-width="7" stroke-linecap="round"/>
+        <path d="M135,55 C142,54 146,58 146,63 C146,68 141,70 136,67 C133,65 132,58 135,55 Z" fill="#d4342a" stroke="#a5231a" stroke-width="1.8"/>
+      </g>
+    </g>
+  </svg>
+</div>
 
 <!-- ===== Modal de bienvenida / tarjeta de invitado ===== -->
 <div class="overlay" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
@@ -696,7 +1033,7 @@
       <button class="w-primary" id="wStart" type="button">Empezar a girar 🎁</button>
       <button class="w-skip" id="wSkip" type="button">Continuar sin nombre</button>
     </div>
-    <span class="w-sign">Con mis más sinceros buenos deseos, Bayron Abel</span>
+    <span class="w-sign">Con cariño, Bayron Abel</span>
   </div>
 </div>
 
@@ -738,7 +1075,7 @@
 
   <div class="actions">
     <button id="copyBtn" type="button" disabled>📋 Copiar resultado</button>
-    <button id="shareBtn" type="button" disabled>📲 Compartir</button>
+    <button id="shareBtn" type="button" disabled><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Compartir</button>
   </div>
 
   <!-- ===== Panel de administrador (solo ?admin=1) ===== -->
@@ -747,13 +1084,13 @@
     <label for="adminName" class="sub" style="margin:0;">Nombre del invitado</label>
     <input id="adminName" type="text" placeholder="Ej. Elena Pinto" maxlength="40" autocomplete="off">
     <div class="admin-btns">
-      <button id="adminCopy" type="button">🔗 Copiar enlace personalizado</button>
-      <button id="adminWa" type="button">💬 Enviar directo por WhatsApp</button>
+      <button id="adminCopy" type="button">📋 Copiar enlace personalizado</button>
+      <button id="adminWa" type="button"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Enviar directo por WhatsApp</button>
     </div>
     <p class="admin-note" id="adminNote" aria-live="polite"></p>
   </section>
 
-  <footer>Hecha para reír un rato en buena compañía.<br><b>Con mis más sinceros buenos deseos — Bayron Abel</b><br>¡Feliz Navidad! 🎄</footer>
+  <footer>Hecha para reír un rato en buena compañía.<br><b>Felices fiestas y un espectacular Año Nuevo — Bayron Abel</b><br>¡Feliz Navidad! 🎄</footer>
 </div>
 
 <script>
@@ -794,7 +1131,28 @@
 
   var CAT_LABEL = { retos: "Reto", brindis: "Brindis", propositos: "Propósito" };
 
-  /* ---------------- Personalización por URL ---------------- */
+  /* ---------------- Personalización por URL (nombre codificado en Base64) ---------------- */
+  function b64encode(str) {
+    try {
+      return btoa(unescape(encodeURIComponent(str)))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function b64decode(str) {
+    try {
+      var s = String(str).replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      return decodeURIComponent(escape(atob(s)));
+    } catch (e) {
+      return "";
+    }
+  }
+
   function readParam(key) {
     try {
       var m = window.location.search.match(new RegExp("[?&]" + key + "=([^&]*)"));
@@ -808,11 +1166,24 @@
     }
   }
 
-  var recipient = readParam("para");
+  function readNameParam() {
+    try {
+      var m = window.location.search.match(/[?&]n=([^&]*)/);
+      if (!m) return "";
+      return sanitizeName(b64decode(decodeURIComponent(m[1])), 24);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  var recipient = readNameParam() || readParam("para");
   var isAdmin = readParam("admin") === "1";
 
   var AUTHOR = "Bayron Abel";
+  /* Tres variaciones para no repetir el mismo texto en toda la página */
   var WISH = "Con mis más sinceros buenos deseos, " + AUTHOR;
+  var WISH_FIESTAS = "Que pases unas felices fiestas junto a tus seres queridos. Con todo mi cariño, " + AUTHOR;
+  var WISH_ANO = "¡Un espectacular Año Nuevo para ti! Que se cumplan todos tus sueños. Un abrazo, " + AUTHOR;
 
   function greetingLine() {
     return recipient ? "¡Feliz Navidad, " + recipient + "!" : "¡Feliz Navidad!";
@@ -846,7 +1217,7 @@
     reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch (e) {}
 
-  /* ---------------- Saludo inicial ---------------- */
+  /* ---------------- Saludo inicial (variación: felices fiestas) ---------------- */
   function renderGreeting() {
     if (!recipient) return;
     greetingEl.textContent = "";
@@ -854,12 +1225,12 @@
     line.textContent = greetingLine() + " ";
     greetingEl.appendChild(line);
     var wish = document.createElement("b");
-    wish.textContent = WISH + " 🎄";
+    wish.textContent = WISH_FIESTAS + " 🎄";
     greetingEl.appendChild(wish);
     greetingEl.classList.add("show");
   }
 
-  /* ---------------- Tarjeta de dedicatoria ---------------- */
+  /* ---------------- Tarjeta de dedicatoria (variación: Año Nuevo) ---------------- */
   function renderDedication() {
     dedMsgEl.textContent = "";
     if (recipient) {
@@ -868,7 +1239,7 @@
       dedMsgEl.appendChild(hi);
     }
     var mid = document.createElement("span");
-    mid.textContent = (recipient ? "" : "") + "Con mis más sinceros buenos deseos, ";
+    mid.textContent = WISH_ANO.substring(0, WISH_ANO.lastIndexOf(AUTHOR));
     dedMsgEl.appendChild(mid);
     var sig = document.createElement("b");
     sig.textContent = AUTHOR;
@@ -881,7 +1252,7 @@
     dedicationEl.classList.add("show");
   }
 
-  /* ---------------- Audio (Web Audio API + MP3 de fondo) ---------------- */
+  /* ---------------- Audio (Web Audio API + audio de fondo) ---------------- */
   var Sound = {
     ctx: null,
     master: null,
@@ -1089,14 +1460,14 @@
     }
   };
 
-  /* ---------------- Música de fondo: "Navidad Instrumental.mp3" ---------------- */
+  /* ---------------- Música de fondo: "Navidad_Instrumental.ogg" ---------------- */
   var musicEl = document.getElementById("bgMusic");
   var musicFailed = false;
 
   if (musicEl) {
     musicEl.volume = 0.6;
     musicEl.addEventListener("error", function () {
-      /* Si falta el mp3, se usa la melodía sintetizada como respaldo */
+      /* Si falta el archivo de audio, se usa la melodía sintetizada como respaldo */
       musicFailed = true;
     });
   }
@@ -1390,10 +1761,11 @@
     if (!current) return "";
     var icon = current.c === "brindis" ? "🥂" : current.c === "retos" ? "🎯" : "✨";
     var head = recipient ? greetingLine() + " 🎄" : "🎄 Ruleta Navideña";
+    var wishShare = "Que pases unas felices fiestas junto a tus seres queridos y que tengas un espectacular Año Nuevo. Un abrazo, " + AUTHOR;
     var text =
       head + "\n" +
       CAT_LABEL[current.c] + ": «" + current.t + "»\n\n" +
-      WISH + " 🎄\n" +
+      icon + " " + wishShare + " 🎄\n" +
       "Gira la tuya y pásala. ¡Feliz Navidad!";
     var link = shareLink();
     if (link) text += "\n" + link;
@@ -1642,7 +2014,7 @@
   }
 
   function buildLink(name) {
-    return baseUrl() + "?para=" + encodeURIComponent(name);
+    return baseUrl() + "?n=" + b64encode(name);
   }
 
   function adminGuestName() {
