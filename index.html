@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<title>Ruleta NavideÃ±a: PropÃ³sitos, Brindis y Retos</title>
+<meta charset="UTF-8">
+<title>Ruleta Navideña: Propósitos, Brindis y Retos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0a192f">
-<meta name="description" content="Gira la ruleta navideÃ±a y descubre tu reto, brindis o propÃ³sito. Con dedicatoria de Bayron Abel. CompÃ¡rtelo por WhatsApp con amigos y familia.">
-<meta property="og:title" content="Ruleta NavideÃ±a: PropÃ³sitos, Brindis y Retos">
-<meta property="og:description" content="Gira la ruleta, recibe tu reto navideÃ±o y mÃ¡ndalo por WhatsApp. Brindis, propÃ³sitos y retos para animar la reuniÃ³n. Con mis mÃ¡s sinceros buenos deseos, Bayron Abel.">
+<meta name="description" content="Gira la ruleta navideña y descubre tu reto, brindis o propósito. Con dedicatoria de Bayron Abel. Compártelo por WhatsApp con amigos y familia.">
+<meta property="og:title" content="Ruleta Navideña: Propósitos, Brindis y Retos">
+<meta property="og:description" content="Gira la ruleta, recibe tu reto navideño y mándalo por WhatsApp. Brindis, propósitos y retos para animar la reunión. Con mis más sinceros buenos deseos, Bayron Abel.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -85,13 +85,13 @@
     to{background-position:0 340px,0 340px,0 340px,0 340px;}
   }
 
-  /* ---- Santa Claus en trineo con renos (SVG) â€” solo escritorio ---- */
+  /* ---- Santa Claus en trineo con renos (SVG) — solo escritorio ---- */
   .santa{
     position:fixed;
     top:0;
     left:0;
     z-index:-1;
-    display:none; /* oculto por defecto: en mÃ³viles no se renderiza ni consume recursos */
+    display:none; /* oculto por defecto: en móviles no se renderiza ni consume recursos */
     width:min(360px,34vw);
     pointer-events:none;
     filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));
@@ -109,7 +109,7 @@
     height:auto;
     overflow:visible;
   }
-  /* OndulaciÃ³n suave de todo el conjunto (subida y bajada) */
+  /* Ondulación suave de todo el conjunto (subida y bajada) */
   .santa-fly{
     transform-box:view-box;
     transform-origin:50% 55%;
@@ -129,8 +129,8 @@
   }
   .santa .leg-back{animation-name:gallopB;}
   .santa .leg-far{animation-delay:-.25s;opacity:.72;}
-  /* Ãšnica instancia: trayectoria diagonal que cruza todo el ancho y alto
-     de la pÃ¡gina, de un extremo a otro, con arco suave de vuelo */
+  /* Única instancia: trayectoria diagonal que cruza todo el ancho y alto
+     de la página, de un extremo a otro, con arco suave de vuelo */
   @keyframes santaFlight{
     0%{transform:translate(-320px, 88vh);}
     50%{transform:translate(calc(50vw - 180px), 46vh);}
@@ -737,18 +737,26 @@
     .actions button{font-size:15px;}
   }
 
-  /* ---- MÃ³vil: pantalla completa, sin bordes blancos y sin Santa ---- */
+  /* ---- Móvil: pantalla completa, sin bordes blancos y sin Santa ---- */
+  /* Respaldo 100% + min-height:0 garantizan altura definida y scroll
+     interno en cualquier navegador (incluso sin soporte de dvh),
+     para que el contenido nunca se corte, tape ni deforme */
   @media (max-width:768px){
     html,body{
-      width:100vw;
+      width:100%;
+      height:100%;
       height:100dvh;
+      min-height:0;
+      margin:0;
       overflow:hidden;
       overscroll-behavior:none;
       background-color:#071e14;
     }
     .app{
       max-width:none;
-      width:100vw;
+      width:100%;
+      min-height:0;
+      height:100%;
       height:100dvh;
       overflow-y:auto;
       overflow-x:hidden;
@@ -796,7 +804,7 @@
         <path d="M138,65 C178,57 216,58 241,72"/>
         <path d="M242,72 C274,66 302,60 328,57"/>
       </g>
-      <!-- RENO DELANTERO (mÃ¡s lejos, nariz roja) -->
+      <!-- RENO DELANTERO (más lejos, nariz roja) -->
       <g transform="translate(276,48) scale(.94)">
         <g class="deer-hop">
           <g class="leg leg-front leg-far" stroke="#6b4423" stroke-width="5.5">
@@ -914,29 +922,29 @@
 <!-- ===== Modal de bienvenida / tarjeta de invitado ===== -->
 <div class="overlay" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
   <div class="welcome-card">
-    <span class="w-icon" aria-hidden="true">ðŸŽ„</span>
-    <h2 id="wTitle">Â¡Feliz Navidad!</h2>
+    <span class="w-icon" aria-hidden="true">🎄</span>
+    <h2 id="wTitle">¡Feliz Navidad!</h2>
     <p class="w-msg" id="wMsg"></p>
     <div class="w-ask" id="wAsk">
       <label for="wName">Escribe tu nombre para tu tarjeta</label>
-      <input id="wName" type="text" placeholder="Ej. Carlos LÃ³pez" maxlength="24" autocomplete="given-name" enterkeyhint="go">
+      <input id="wName" type="text" placeholder="Ej. Carlos López" maxlength="24" autocomplete="given-name" enterkeyhint="go">
     </div>
     <p class="w-note" id="wNote" aria-live="polite"></p>
     <div class="w-actions">
-      <button class="w-primary" id="wStart" type="button">Empezar a girar ðŸŽ</button>
+      <button class="w-primary" id="wStart" type="button">Empezar a girar 🎁</button>
       <button class="w-skip" id="wSkip" type="button">Continuar sin nombre</button>
     </div>
-    <span class="w-sign">Con cariÃ±o, Bayron Abel</span>
+    <span class="w-sign">Con cariño, Bayron Abel</span>
   </div>
 </div>
 
 <div class="app">
   <header>
     <div class="titles">
-      <h1>Ruleta NavideÃ±a<span>: brindis, retos y propÃ³sitos</span></h1>
-      <p class="sub">Gira, recibe tu suerte y mÃ¡ndala al grupo. Sin excusas y con muchos pristiÃ±os.</p>
+      <h1>Ruleta Navideña<span>: brindis, retos y propósitos</span></h1>
+      <p class="sub">Gira, recibe tu suerte y mándala al grupo. Sin excusas y con muchos pristiños.</p>
     </div>
-    <button id="muteBtn" type="button" aria-label="Silenciar sonido" aria-pressed="true">ðŸ”Š</button>
+    <button id="muteBtn" type="button" aria-label="Silenciar sonido" aria-pressed="true">🔊</button>
   </header>
 
   <p class="greeting" id="greeting" aria-live="polite"></p>
@@ -944,46 +952,46 @@
   <div class="wheel-wrap">
     <div class="pointer" aria-hidden="true"></div>
     <div class="wheel" id="wheel" aria-hidden="true"></div>
-    <div class="hub" aria-hidden="true">ðŸŽ„</div>
+    <div class="hub" aria-hidden="true">🎄</div>
   </div>
 
   <div class="card">
     <span class="cat-tag" id="catTag"></span>
-    <p id="result" class="idle" aria-live="polite">Toca <b>GIRAR</b> y descubre quÃ© te toca esta Navidad.</p>
+    <p id="result" class="idle" aria-live="polite">Toca <b>GIRAR</b> y descubre qué te toca esta Navidad.</p>
   </div>
 
   <div class="dedication" id="dedication" role="note" aria-label="Dedicatoria del autor">
-    <div class="ded-top" aria-hidden="true"><span class="star">â­</span><span class="tree">ðŸŽ„</span><span class="star">âœ¨</span></div>
+    <div class="ded-top" aria-hidden="true"><span class="star">⭐</span><span class="tree">🎄</span><span class="star">✨</span></div>
     <p id="dedMsg"></p>
   </div>
 
-  <div class="chips" role="group" aria-label="Filtrar por categorÃ­a">
+  <div class="chips" role="group" aria-label="Filtrar por categoría">
     <button class="chip" type="button" data-cat="todo" aria-pressed="true">Todo</button>
     <button class="chip" type="button" data-cat="retos" aria-pressed="false">Retos</button>
     <button class="chip" type="button" data-cat="brindis" aria-pressed="false">Brindis</button>
-    <button class="chip" type="button" data-cat="propositos" aria-pressed="false">PropÃ³sitos</button>
+    <button class="chip" type="button" data-cat="propositos" aria-pressed="false">Propósitos</button>
   </div>
 
   <button id="spinBtn" type="button">Girar la ruleta</button>
 
   <div class="actions">
-    <button id="copyBtn" type="button" disabled>ðŸ“‹ Copiar resultado</button>
+    <button id="copyBtn" type="button" disabled>📋 Copiar resultado</button>
     <button id="shareBtn" type="button" disabled><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Compartir</button>
   </div>
 
   <!-- ===== Panel de administrador (solo ?admin=1) ===== -->
   <section class="admin" id="adminPanel" aria-label="Panel de administrador">
-    <h3>âš™ï¸ Modo administrador Â· Generador de enlaces personalizados</h3>
+    <h3>⚙️ Modo administrador · Generador de enlaces personalizados</h3>
     <label for="adminName" class="sub" style="margin:0;">Nombre del invitado</label>
     <input id="adminName" type="text" placeholder="Ej. Elena Pinto" maxlength="40" autocomplete="off">
     <div class="admin-btns">
-      <button id="adminCopy" type="button">ðŸ“‹ Copiar enlace personalizado</button>
+      <button id="adminCopy" type="button">📋 Copiar enlace personalizado</button>
       <button id="adminWa" type="button"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Enviar directo por WhatsApp</button>
     </div>
     <p class="admin-note" id="adminNote" aria-live="polite"></p>
   </section>
 
-  <footer>Hecha para reÃ­r un rato en buena compaÃ±Ã­a.<br><b>Felices fiestas y un espectacular AÃ±o Nuevo â€” Bayron Abel</b><br>Â¡Feliz Navidad! ðŸŽ„</footer>
+  <footer>Hecha para reír un rato en buena compañía.<br><b>Felices fiestas y un espectacular Año Nuevo — Bayron Abel</b><br>¡Feliz Navidad! 🎄</footer>
 </div>
 
 <script>
@@ -992,39 +1000,39 @@
 
   /* ---------------- Datos ---------------- */
   var PHRASES = [
-    { t: "Te toca llevar el postre a la prÃ³xima reuniÃ³n. Sin excusas y sin comprarlo de camino.", c: "retos" },
-    { t: "Canta el estribillo de Â«Noche de PazÂ» con voz de Ã³pera, delante de todos.", c: "retos" },
-    { t: "Manda un audio de diez segundos imitando a PapÃ¡ Noel pidiendo el wifi.", c: "retos" },
-    { t: "Cuenta tu peor anÃ©cdota navideÃ±a en veinte segundos. Â¡El cronÃ³metro arranca ya!", c: "retos" },
-    { t: "Baila Â«Jingle BellsÂ» con la coreografÃ­a mÃ¡s ridÃ­cula que se te ocurra.", c: "retos" },
-    { t: "Escribe un poema de cuatro versos dedicado a los pristiÃ±os. Rima obligatoria.", c: "retos" },
-    { t: "Hazte una foto con algo rojo en la cabeza y sÃºbela al chat del grupo.", c: "retos" },
-    { t: "Llama a tu familiar mÃ¡s cercano o a un amigo o amiga y dile Â«Â¡Feliz Navidad!Â» con acento de otro paÃ­s.", c: "retos" },
-    { t: "Baila un pasillo navideÃ±o en el salÃ³n, aunque no sepas ni un paso.", c: "retos" },
-    { t: "Cuenta una chistoserÃ­a navideÃ±a y haz reÃ­r a toda la mesa.", c: "retos" },
-    { t: "Brindis obligatorio en la prÃ³xima reuniÃ³n. Â¡Por los que faltan y por los que estÃ¡n!", c: "brindis" },
-    { t: "Levanta el vaso y brinda por la persona que mÃ¡s te hace reÃ­r. Dilo en alto.", c: "brindis" },
-    { t: "Brindis de quince segundos por el aÃ±o que viene, sin repetir ni una palabra.", c: "brindis" },
+    { t: "Te toca llevar el postre a la próxima reunión. Sin excusas y sin comprarlo de camino.", c: "retos" },
+    { t: "Canta el estribillo de «Noche de Paz» con voz de ópera, delante de todos.", c: "retos" },
+    { t: "Manda un audio de diez segundos imitando a Papá Noel pidiendo el wifi.", c: "retos" },
+    { t: "Cuenta tu peor anécdota navideña en veinte segundos. ¡El cronómetro arranca ya!", c: "retos" },
+    { t: "Baila «Jingle Bells» con la coreografía más ridícula que se te ocurra.", c: "retos" },
+    { t: "Escribe un poema de cuatro versos dedicado a los pristiños. Rima obligatoria.", c: "retos" },
+    { t: "Hazte una foto con algo rojo en la cabeza y súbela al chat del grupo.", c: "retos" },
+    { t: "Llama a tu familiar más cercano o a un amigo o amiga y dile «¡Feliz Navidad!» con acento de otro país.", c: "retos" },
+    { t: "Baila un pasillo navideño en el salón, aunque no sepas ni un paso.", c: "retos" },
+    { t: "Cuenta una chistosería navideña y haz reír a toda la mesa.", c: "retos" },
+    { t: "Brindis obligatorio en la próxima reunión. ¡Por los que faltan y por los que están!", c: "brindis" },
+    { t: "Levanta el vaso y brinda por la persona que más te hace reír. Dilo en alto.", c: "brindis" },
+    { t: "Brindis de quince segundos por el año que viene, sin repetir ni una palabra.", c: "brindis" },
     { t: "Brinda por el postre: el verdadero protagonista de la cena.", c: "brindis" },
-    { t: "Brindis express: Â«Â¡Por nosotros, que ya nos aguantamos!Â».", c: "brindis" },
-    { t: "Brinda por la siesta de despuÃ©s de comer. Sagrada e irrenunciable.", c: "brindis" },
-    { t: "Brindis por quien lava los platos. Ese hÃ©roe sin capa.", c: "brindis" },
+    { t: "Brindis express: «¡Por nosotros, que ya nos aguantamos!».", c: "brindis" },
+    { t: "Brinda por la siesta de después de comer. Sagrada e irrenunciable.", c: "brindis" },
+    { t: "Brindis por quien lava los platos. Ese héroe sin capa.", c: "brindis" },
     { t: "Brindis con lo que tengas a mano, aunque sea agua del grifo. Va por todos los buenos.", c: "brindis" },
-    { t: "PropÃ³sito: aprender a decir Â«noÂ» sin dar tres explicaciones.", c: "propositos" },
-    { t: "PropÃ³sito: escribirle mÃ¡s seguido a tu familiar mÃ¡s cercano, aunque sea con un emoji.", c: "propositos" },
-    { t: "PropÃ³sito: dejar el celular en otra habitaciÃ³n durante la cena.", c: "propositos" },
-    { t: "PropÃ³sito: cocinar algo nuevo cada mes, aunque salga comido.", c: "propositos" },
-    { t: "PropÃ³sito: dormir mÃ¡s y quejarte menos.", c: "propositos" },
-    { t: "PropÃ³sito: mandar menos memes y mÃ¡s audios de voz.", c: "propositos" },
-    { t: "PropÃ³sito: caminar veinte minutos al dÃ­a y no contarlo en las redes.", c: "propositos" },
-    { t: "PropÃ³sito: ahorrar para un viaje y no gastarlo en bobadas.", c: "propositos" },
-    { t: "PropÃ³sito: regalar algo hecho a mano, aunque no salga perfecto pero sÃ­ del corazÃ³n.", c: "propositos" },
-    { t: "PropÃ³sito: ver una pelÃ­cula navideÃ±a con los tuyos, todos sin celulares.", c: "propositos" }
+    { t: "Propósito: aprender a decir «no» sin dar tres explicaciones.", c: "propositos" },
+    { t: "Propósito: escribirle más seguido a tu familiar más cercano, aunque sea con un emoji.", c: "propositos" },
+    { t: "Propósito: dejar el celular en otra habitación durante la cena.", c: "propositos" },
+    { t: "Propósito: cocinar algo nuevo cada mes, aunque salga comido.", c: "propositos" },
+    { t: "Propósito: dormir más y quejarte menos.", c: "propositos" },
+    { t: "Propósito: mandar menos memes y más audios de voz.", c: "propositos" },
+    { t: "Propósito: caminar veinte minutos al día y no contarlo en las redes.", c: "propositos" },
+    { t: "Propósito: ahorrar para un viaje y no gastarlo en bobadas.", c: "propositos" },
+    { t: "Propósito: regalar algo hecho a mano, aunque no salga perfecto pero sí del corazón.", c: "propositos" },
+    { t: "Propósito: ver una película navideña con los tuyos, todos sin celulares.", c: "propositos" }
   ];
 
-  var CAT_LABEL = { retos: "Reto", brindis: "Brindis", propositos: "PropÃ³sito" };
+  var CAT_LABEL = { retos: "Reto", brindis: "Brindis", propositos: "Propósito" };
 
-  /* ---------------- PersonalizaciÃ³n por URL (nombre codificado en Base64) ---------------- */
+  /* ---------------- Personalización por URL (nombre codificado en Base64) ---------------- */
   function b64encode(str) {
     try {
       return btoa(unescape(encodeURIComponent(str)))
@@ -1073,17 +1081,17 @@
   var isAdmin = readParam("admin") === "1";
 
   var AUTHOR = "Bayron Abel";
-  /* Tres variaciones para no repetir el mismo texto en toda la pÃ¡gina */
-  var WISH = "Con mis mÃ¡s sinceros buenos deseos, " + AUTHOR;
-  var WISH_FIESTAS = "Que pases unas felices fiestas junto a tus seres queridos. Con todo mi cariÃ±o, " + AUTHOR;
-  var WISH_ANO = "Â¡Un espectacular AÃ±o Nuevo para ti! Que se cumplan todos tus sueÃ±os. Un abrazo, " + AUTHOR;
+  /* Tres variaciones para no repetir el mismo texto en toda la página */
+  var WISH = "Con mis más sinceros buenos deseos, " + AUTHOR;
+  var WISH_FIESTAS = "Que pases unas felices fiestas junto a tus seres queridos. Con todo mi cariño, " + AUTHOR;
+  var WISH_ANO = "¡Un espectacular Año Nuevo para ti! Que se cumplan todos tus sueños. Un abrazo, " + AUTHOR;
 
   function greetingLine() {
-    return recipient ? "Â¡Feliz Navidad, " + recipient + "!" : "Â¡Feliz Navidad!";
+    return recipient ? "¡Feliz Navidad, " + recipient + "!" : "¡Feliz Navidad!";
   }
 
   function dedicationText() {
-    return (recipient ? "Â¡Feliz Navidad, " + recipient + "! " : "") + WISH;
+    return (recipient ? "¡Feliz Navidad, " + recipient + "! " : "") + WISH;
   }
 
   /* ---------------- Refs ---------------- */
@@ -1110,7 +1118,7 @@
     reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch (e) {}
 
-  /* ---------------- Saludo inicial (variaciÃ³n: felices fiestas) ---------------- */
+  /* ---------------- Saludo inicial (variación: felices fiestas) ---------------- */
   function renderGreeting() {
     if (!recipient) return;
     greetingEl.textContent = "";
@@ -1118,12 +1126,12 @@
     line.textContent = greetingLine() + " ";
     greetingEl.appendChild(line);
     var wish = document.createElement("b");
-    wish.textContent = WISH_FIESTAS + " ðŸŽ„";
+    wish.textContent = WISH_FIESTAS + " 🎄";
     greetingEl.appendChild(wish);
     greetingEl.classList.add("show");
   }
 
-  /* ---------------- Tarjeta de dedicatoria (variaciÃ³n: AÃ±o Nuevo) ---------------- */
+  /* ---------------- Tarjeta de dedicatoria (variación: Año Nuevo) ---------------- */
   function renderDedication() {
     dedMsgEl.textContent = "";
     if (recipient) {
@@ -1138,7 +1146,7 @@
     sig.textContent = AUTHOR;
     dedMsgEl.appendChild(sig);
     var star = document.createElement("span");
-    star.textContent = " âœ¨";
+    star.textContent = " ✨";
     dedMsgEl.appendChild(star);
     dedicationEl.classList.remove("show");
     void dedicationEl.offsetWidth;
@@ -1312,7 +1320,7 @@
         t += beats * beat;
       }
 
-      /* Bajo suave de cajita musical, alineado al inicio de la melodÃ­a */
+      /* Bajo suave de cajita musical, alineado al inicio de la melodía */
       var bassNotes = [65.41, 65.41, 87.31, 65.41, 98.0, 65.41, 87.31, 98.0];
       var barT = start;
       var bar = 0;
@@ -1353,14 +1361,14 @@
     }
   };
 
-  /* ---------------- MÃºsica de fondo: "Navidad_Instrumental.ogg" ---------------- */
+  /* ---------------- Música de fondo: "Navidad_Instrumental.ogg" ---------------- */
   var musicEl = document.getElementById("bgMusic");
   var musicFailed = false;
 
   if (musicEl) {
     musicEl.volume = 0.6;
     musicEl.addEventListener("error", function () {
-      /* Si falta el archivo de audio, se usa la melodÃ­a sintetizada como respaldo */
+      /* Si falta el archivo de audio, se usa la melodía sintetizada como respaldo */
       musicFailed = true;
     });
   }
@@ -1375,7 +1383,7 @@
       var p = musicEl.play();
       if (p && typeof p.catch === "function") {
         p.catch(function () {
-          /* Autoplay bloqueado: se reintentarÃ¡ en la primera interacciÃ³n */
+          /* Autoplay bloqueado: se reintentará en la primera interacción */
         });
       }
     }
@@ -1388,7 +1396,7 @@
     Sound.stopSynth();
   }
 
-  /* ---------------- Fondo animado: luces navideÃ±as ---------------- */
+  /* ---------------- Fondo animado: luces navideñas ---------------- */
   var bgCanvas = document.getElementById("bgFx");
   var bgCtx = bgCanvas.getContext("2d");
   var bgW = 0;
@@ -1550,7 +1558,7 @@
     }
   }
 
-  /* ---------------- LÃ³gica de la ruleta ---------------- */
+  /* ---------------- Lógica de la ruleta ---------------- */
   function pool() {
     if (filter === "todo") return PHRASES;
     return PHRASES.filter(function (p) { return p.c === filter; });
@@ -1567,9 +1575,9 @@
 
   function idleText() {
     if (recipient) {
-      return greetingLine() + " Toca GIRAR y descubre quÃ© te toca esta Navidad.";
+      return greetingLine() + " Toca GIRAR y descubre qué te toca esta Navidad.";
     }
-    return "Toca GIRAR y descubre quÃ© te toca esta Navidad.";
+    return "Toca GIRAR y descubre qué te toca esta Navidad.";
   }
 
   function resetCard() {
@@ -1612,7 +1620,7 @@
 
     spinning = true;
     spinBtn.disabled = true;
-    spinBtn.textContent = "Girandoâ€¦";
+    spinBtn.textContent = "Girando…";
     catTag.classList.remove("show");
     copyBtn.disabled = true;
     shareBtn.disabled = true;
@@ -1652,14 +1660,14 @@
   /* ---------------- Copiar / Compartir ---------------- */
   function buildMessage() {
     if (!current) return "";
-    var icon = current.c === "brindis" ? "ðŸ¥‚" : current.c === "retos" ? "ðŸŽ¯" : "âœ¨";
-    var head = recipient ? greetingLine() + " ðŸŽ„" : "ðŸŽ„ Ruleta NavideÃ±a";
-    var wishShare = "Que pases unas felices fiestas junto a tus seres queridos y que tengas un espectacular AÃ±o Nuevo. Un abrazo, " + AUTHOR;
+    var icon = current.c === "brindis" ? "🥂" : current.c === "retos" ? "🎯" : "✨";
+    var head = recipient ? greetingLine() + " 🎄" : "🎄 Ruleta Navideña";
+    var wishShare = "Que pases unas felices fiestas junto a tus seres queridos y que tengas un espectacular Año Nuevo. Un abrazo, " + AUTHOR;
     var text =
       head + "\n" +
-      CAT_LABEL[current.c] + ": Â«" + current.t + "Â»\n\n" +
-      icon + " " + wishShare + " ðŸŽ„\n" +
-      "Gira la tuya y pÃ¡sala. Â¡Feliz Navidad!";
+      CAT_LABEL[current.c] + ": «" + current.t + "»\n\n" +
+      icon + " " + wishShare + " 🎄\n" +
+      "Gira la tuya y pásala. ¡Feliz Navidad!";
     var link = shareLink();
     if (link) text += "\n" + link;
     return text;
@@ -1711,9 +1719,9 @@
 
     function done(ok) {
       if (ok) {
-        flashButton(copyBtn, "âœ… Â¡Copiado!");
+        flashButton(copyBtn, "✅ ¡Copiado!");
       } else {
-        flashButton(copyBtn, "âš ï¸ Selecciona y copia");
+        flashButton(copyBtn, "⚠️ Selecciona y copia");
         legacyCopy(text);
       }
     }
@@ -1734,7 +1742,7 @@
     Sound.unlock();
     Sound.click();
     var text = buildMessage();
-    var title = recipient ? greetingLine() + " â€” Ruleta NavideÃ±a" : "Ruleta NavideÃ±a";
+    var title = recipient ? greetingLine() + " — Ruleta Navideña" : "Ruleta Navideña";
 
     if (navigator.share) {
       navigator.share({
@@ -1769,14 +1777,14 @@
     var willMute = !Sound.muted;
     Sound.setMuted(willMute);
     Sound.unlock();
-    muteBtn.textContent = willMute ? "ðŸ”‡" : "ðŸ”Š";
+    muteBtn.textContent = willMute ? "🔇" : "🔊";
     muteBtn.classList.toggle("off", willMute);
     muteBtn.setAttribute("aria-pressed", willMute ? "false" : "true");
     muteBtn.setAttribute("aria-label", willMute ? "Activar sonido" : "Silenciar sonido");
     if (!willMute) Sound.click();
   });
 
-  /* ---------------- Pantalla completa solo en mÃ³viles (Android/iOS) ---------------- */
+  /* ---------------- Pantalla completa solo en móviles (Android/iOS) ---------------- */
   var isMobileUA = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   var fsTried = false;
   function tryFullscreen() {
@@ -1796,7 +1804,7 @@
     } catch (e) {}
   }
 
-  /* ---------------- Desbloqueo de audio (primera interacciÃ³n) ---------------- */
+  /* ---------------- Desbloqueo de audio (primera interacción) ---------------- */
   function firstTouch() {
     Sound.unlock();
     if (!Sound.muted) startMusic();
@@ -1856,19 +1864,19 @@
 
   function openWelcome() {
     askMode = !recipient;
-    wTitle.textContent = recipient ? greetingLine() : "Â¡Feliz Navidad!";
+    wTitle.textContent = recipient ? greetingLine() : "¡Feliz Navidad!";
     wMsg.textContent = "";
     if (recipient) {
       wMsg.appendChild(document.createTextNode(greetingLine() + " "));
     } else {
-      wMsg.appendChild(document.createTextNode("Gira la ruleta navideÃ±a y descubre tu reto, brindis o propÃ³sito. "));
+      wMsg.appendChild(document.createTextNode("Gira la ruleta navideña y descubre tu reto, brindis o propósito. "));
     }
     var wish = document.createElement("b");
-    wish.textContent = WISH + " ðŸŽ„";
+    wish.textContent = WISH + " 🎄";
     wMsg.appendChild(wish);
 
     wAsk.classList.toggle("show", askMode);
-    wStart.textContent = askMode ? "Aceptar y girar ðŸŽ…" : "Empezar a girar ðŸŽ";
+    wStart.textContent = askMode ? "Aceptar y girar 🎅" : "Empezar a girar 🎁";
     wNote.textContent = "";
     wName.value = recipient || "";
     welcomeEl.classList.add("show");
@@ -1888,7 +1896,7 @@
     if (askMode) {
       var v = sanitizeName(wName.value, 24);
       if (!v) {
-        wNote.textContent = "Escribe tu nombre para personalizar tu tarjeta ðŸŽ…";
+        wNote.textContent = "Escribe tu nombre para personalizar tu tarjeta 🎅";
         wName.focus();
         return;
       }
@@ -1952,18 +1960,18 @@
 
     function ok() {
       adminCopy.classList.add("ok");
-      noteAdmin("âœ… Enlace copiado: " + link);
+      noteAdmin("✅ Enlace copiado: " + link);
       window.setTimeout(function () { adminCopy.classList.remove("ok"); }, 1600);
     }
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(link).then(ok).catch(function () {
         if (legacyCopy(link)) ok();
-        else noteAdmin("âš ï¸ No se pudo copiar. Enlace: " + link);
+        else noteAdmin("⚠️ No se pudo copiar. Enlace: " + link);
       });
     } else {
       if (legacyCopy(link)) ok();
-      else noteAdmin("âš ï¸ No se pudo copiar. Enlace: " + link);
+      else noteAdmin("⚠️ No se pudo copiar. Enlace: " + link);
     }
   });
 
@@ -1978,12 +1986,12 @@
     }
     var link = buildLink(v);
     var msg =
-      "ðŸŽ„ Â¡Feliz Navidad, " + v + "! ðŸŽ„\n\n" +
-      "Te invito a girar la Ruleta NavideÃ±a: descubre tu reto, brindis o propÃ³sito de esta Navidad.\n\n" +
-      "Entra aquÃ­ y gira la tuya:\n" + link + "\n\n" +
+      "🎄 ¡Feliz Navidad, " + v + "! 🎄\n\n" +
+      "Te invito a girar la Ruleta Navideña: descubre tu reto, brindis o propósito de esta Navidad.\n\n" +
+      "Entra aquí y gira la tuya:\n" + link + "\n\n" +
       WISH + ".";
     window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
-    noteAdmin("âœ… Mensaje de invitaciÃ³n preparado para " + v + ".");
+    noteAdmin("✅ Mensaje de invitación preparado para " + v + ".");
   });
 
   if (isAdmin) {
