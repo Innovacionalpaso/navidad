@@ -204,6 +204,28 @@
   #muteBtn:active{transform:scale(.93);}
   #muteBtn.off{border-color:#7d8f85;color:#9fb2a7;background:linear-gradient(180deg,#1a2b22,#0d1a13);}
 
+  /* ---- Boton discreto de pantalla completa (movil y escritorio) ---- */
+  #fsBtn{
+    flex:0 0 auto;
+    width:52px;height:52px;
+    min-height:52px;
+    padding:0;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    background:linear-gradient(180deg,#14523a,#0a2a1c);
+    color:var(--gold-soft);
+    cursor:pointer;
+    display:grid;place-items:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.45);
+    touch-action:manipulation;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  #fsBtn:active{transform:scale(.93);}
+  .fs-ico{width:22px;height:22px;display:block;}
+  #fsBtn .fs-out{display:none;}
+  #fsBtn.on .fs-in{display:none;}
+  #fsBtn.on .fs-out{display:block;}
+
   /* ---- Saludo personalizado por URL ---- */
   .greeting{
     display:none;
@@ -740,7 +762,10 @@
   /* ---- Móvil: pantalla completa, sin bordes blancos y sin Santa ---- */
   /* Respaldo 100% + min-height:0 garantizan altura definida y scroll
      interno en cualquier navegador (incluso sin soporte de dvh),
-     para que el contenido nunca se corte, tape ni deforme */
+     para que el contenido nunca se corte, tape ni deforme.
+     IMPORTANTE: no definir background en html, para que el de body siga
+     propagandose al canvas y nieve + estrellas/luces queden visibles.
+     Unico elemento oculto aqui: Santa (exclusivo de escritorio). */
   @media (max-width:768px){
     html,body{
       width:100%;
@@ -750,7 +775,6 @@
       margin:0;
       overflow:hidden;
       overscroll-behavior:none;
-      background-color:#071e14;
     }
     .app{
       max-width:none;
@@ -945,6 +969,12 @@
       <p class="sub">Gira, recibe tu suerte y mándala al grupo. Sin excusas y con muchos pristiños.</p>
     </div>
     <button id="muteBtn" type="button" aria-label="Silenciar sonido" aria-pressed="true">🔊</button>
+    <button id="fsBtn" type="button" aria-label="Activar pantalla completa" title="Pantalla completa">
+      <svg class="fs-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path class="fs-in" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+        <path class="fs-out" d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+      </svg>
+    </button>
   </header>
 
   <p class="greeting" id="greeting" aria-live="polite"></p>
@@ -1784,35 +1814,47 @@
     if (!willMute) Sound.click();
   });
 
-  /* ---------------- Pantalla completa solo en móviles (Android/iOS) ---------------- */
-  var isMobileUA = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  var fsTried = false;
-  function tryFullscreen() {
-    if (!isMobileUA || fsTried) return;
-    if (document.fullscreenElement || document.webkitFullscreenElement) {
-      fsTried = true;
-      return;
-    }
-    fsTried = true;
-    try {
-      var el = document.documentElement;
-      var reqFs = el.requestFullscreen || el.webkitRequestFullscreen;
-      if (typeof reqFs === "function") {
-        var p = reqFs.call(el);
-        if (p && typeof p.catch === "function") p.catch(function () {});
-      }
-    } catch (e) {}
-  }
-
-  /* ---------------- Desbloqueo de audio (primera interacción) ---------------- */
+  /* ---------------- Desbloqueo de audio (primera interaccion) ---------------- */
   function firstTouch() {
     Sound.unlock();
     if (!Sound.muted) startMusic();
-    tryFullscreen();
   }
   document.addEventListener("pointerdown", firstTouch, { once: true });
   document.addEventListener("touchstart", firstTouch, { once: true, passive: true });
   document.addEventListener("keydown", firstTouch, { once: true });
+
+  /* ---------------- Boton de pantalla completa (solo voluntario) ---------------- */
+  var fsBtn = document.getElementById("fsBtn");
+  function fsActive() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  function syncFsBtn() {
+    var on = fsActive();
+    fsBtn.classList.toggle("on", on);
+    fsBtn.setAttribute("aria-label", on ? "Salir de pantalla completa" : "Activar pantalla completa");
+    fsBtn.setAttribute("title", on ? "Salir de pantalla completa" : "Pantalla completa");
+  }
+  fsBtn.addEventListener("click", function () {
+    try {
+      if (fsActive()) {
+        var exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+        if (typeof exitFs === "function") {
+          var pe = exitFs.call(document);
+          if (pe && typeof pe.catch === "function") pe.catch(function () {});
+        }
+      } else {
+        var el = document.documentElement;
+        var reqFs = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (typeof reqFs === "function") {
+          var pr = reqFs.call(el);
+          if (pr && typeof pr.catch === "function") pr.catch(function () {});
+        }
+      }
+    } catch (e) {}
+    syncFsBtn();
+  });
+  document.addEventListener("fullscreenchange", syncFsBtn);
+  document.addEventListener("webkitfullscreenchange", syncFsBtn);
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
