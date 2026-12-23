@@ -85,23 +85,17 @@
     to{background-position:0 340px,0 340px,0 340px,0 340px;}
   }
 
-  /* ---- Santa Claus en trineo con renos (SVG) — solo escritorio ---- */
+  /* ---- Santa Claus en trineo con renos (SVG): igual en movil y escritorio ---- */
   .santa{
     position:fixed;
     top:0;
     left:0;
     z-index:-1;
-    display:none; /* oculto por defecto: en móviles no se renderiza ni consume recursos */
     width:min(360px,34vw);
     pointer-events:none;
     filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));
+    animation:santaFlight 38s linear infinite;
     will-change:transform;
-  }
-  @media (min-width:769px){
-    .santa{
-      display:block;
-      animation:santaFlight 38s linear infinite;
-    }
   }
   .santa-svg{
     display:block;
@@ -748,45 +742,6 @@
     width:100%;height:100%;
     pointer-events:none;
     z-index:-1;
-  }
-
-  /* Escritorio */
-  @media (min-width:760px){
-    .app{max-width:460px;gap:15px;}
-    h1{font-size:27px;}
-    .wheel-wrap{width:250px;}
-    #spinBtn{font-size:20px;}
-    .actions button{font-size:15px;}
-  }
-
-  /* ---- Móvil: pantalla completa, sin bordes blancos y sin Santa ---- */
-  /* Respaldo 100% + min-height:0 garantizan altura definida y scroll
-     interno en cualquier navegador (incluso sin soporte de dvh),
-     para que el contenido nunca se corte, tape ni deforme.
-     IMPORTANTE: no definir background en html, para que el de body siga
-     propagandose al canvas y nieve + estrellas/luces queden visibles.
-     Unico elemento oculto aqui: Santa (exclusivo de escritorio). */
-  @media (max-width:768px){
-    html,body{
-      width:100%;
-      height:100%;
-      height:100dvh;
-      min-height:0;
-      margin:0;
-      overflow:hidden;
-      overscroll-behavior:none;
-    }
-    .app{
-      max-width:none;
-      width:100%;
-      min-height:0;
-      height:100%;
-      height:100dvh;
-      overflow-y:auto;
-      overflow-x:hidden;
-      -webkit-overflow-scrolling:touch;
-    }
-    .santa{display:none !important; animation:none !important;}
   }
 
   @media (prefers-reduced-motion: reduce){
