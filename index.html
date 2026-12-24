@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Ruleta Navideña: Propósitos, Brindis y Retos</title>
+<title>Ruleta Navideña: Retos, Brindis y Propósitos </title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0a192f">
 <meta name="description" content="Gira la ruleta navideña y descubre tu reto, brindis o propósito. Con dedicatoria de Bayron Abel. Compártelo por WhatsApp con amigos y familia.">
-<meta property="og:title" content="Ruleta Navideña: Propósitos, Brindis y Retos">
-<meta property="og:description" content="Gira la ruleta, recibe tu reto navideño y mándalo por WhatsApp. Brindis, propósitos y retos para animar la reunión. Con mis más sinceros buenos deseos, Bayron Abel.">
+<meta property="og:title" content="Ruleta Navideña: Retos, Brindis y Propósitos">
+<meta property="og:description" content="Gira la ruleta, recibe tu reto navideño y mándalo por WhatsApp. Retos, brindis y propósitos para animar la reunión. Con mis más sinceros buenos deseos, Bayron Abel.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -935,7 +935,7 @@
 <div class="app">
   <header>
     <div class="titles">
-      <h1>Ruleta Navideña<span>: brindis, retos y propósitos</span></h1>
+      <h1>Ruleta Navideña<span>: retos, brindis y propósitos</span></h1>
       <p class="sub">Gira, acepta tu destino y compártelo en un grupo. Sin excusas y con un buen vaso de rompope.</p>
     </div>
     <div class="corner-btns">
@@ -1032,9 +1032,9 @@ var PHRASES = [
   { t: "Propósito: dejar el celular en otra habitación durante la cena. Si te da ansiedad, respira, que nadie se murió por un visto.", c: "propositos" },
   { t: "Propósito: cocinar algo nuevo cada mes, aunque salga incomible. Para eso existe el delivery.", c: "propositos" },
   { t: "Propósito: dormir más y quejarte menos. Meta realista: dormir 8 horas seguidas y quejarte solo los 8 minutos que dura el despertador.", c: "propositos" },
-  { t: "Propósito: mandar menos memes y más audios. Alguien en tu grupo aún no entiende por qué una señora le grita a un gato frente a una ensalada", c: "propositos" },
-  { t: "Propósito: caminar 20 minutos al día sin publicar el mapa de la ruta. Nadie necesita saber que diste tres vueltas a la manzana", c: "propositos" },
-  { t: "Propósito: aahorrar para viajar y cerrar las apps de compras a medianoche. Tu futuro yo prefiere la playa antes que otra freidora de aire agarrando polvo.", c: "propositos" },
+  { t: "Propósito: mandar menos memes y más audios. Alguien en tu grupo aún no entiende por qué una señora le grita a un gato frente a una ensalada.", c: "propositos" },
+  { t: "Propósito: caminar 20 minutos al día sin publicar el mapa de la ruta. Nadie necesita saber que diste tres vueltas a la manzana.", c: "propositos" },
+  { t: "Propósito: ahorrar para viajar y cerrar las apps de compras a medianoche. Tu futuro yo prefiere la playa antes que otra freidora de aire agarrando polvo.", c: "propositos" },
   { t: "Propósito: hacer un regalo a mano. Si queda feo, le pones una etiqueta que diga «pieza única de arte abstracto» y listo.", c: "propositos" },
   { t: "Propósito: ver una película navideña con los tuyos, sin celulares. Sí, hasta el final y sin quedarte dormido en la primera escena.", c: "propositos" }
 ];
@@ -1675,8 +1675,7 @@ var PHRASES = [
     var text =
       head + "\n" +
       CAT_LABEL[current.c] + ": «" + current.t + "»\n\n" +
-      icon + " " + wishShare + " 🎄\n" +
-      "Gira la tuya y pásala. ¡Feliz Navidad!";
+      icon + " " + wishShare + " 🎄\n";
     var link = shareLink();
     if (link) text += "\n" + link;
     return text;
@@ -1759,10 +1758,10 @@ var PHRASES = [
         text: text
       }).catch(function (err) {
         if (err && err.name === "AbortError") return;
-        window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+        window.open("https://api.whatsapp.com/send/?text=" + encodeURIComponent(text), "_blank");
       });
     } else {
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+      window.open("https://api.whatsapp.com/send/?text=" + encodeURIComponent(text), "_blank");
     }
   });
 
@@ -2029,7 +2028,7 @@ var PHRASES = [
       "Te invito a girar la Ruleta Navideña: descubre tu reto, brindis o propósito de esta Navidad.\n\n" +
       "Entra aquí y gira la tuya:\n" + link + "\n\n" +
       WISH + ".";
-    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+    window.open("https://api.whatsapp.com/send/?text=" + encodeURIComponent(msg), "_blank");
     noteAdmin("✅ Mensaje de invitación preparado para " + v + ".");
   });
 
