@@ -228,8 +228,10 @@
   #fsBtn.on .fs-in{display:none;}
   #fsBtn.on .fs-out{display:block;}
 
-  /* ---- Saludo personalizado por URL ---- */
+  /* ---- Saludo personalizado: el destinatario es el protagonista ---- */
   .greeting{
+    position:relative;
+    z-index:1;
     display:none;
     margin:0;
     text-align:center;
@@ -238,13 +240,138 @@
     line-height:1.35;
     color:var(--gold-soft);
     text-shadow:0 2px 8px rgba(0,0,0,.5);
-    padding:9px 12px;
-    border-radius:14px;
-    border:1.5px dashed rgba(242,193,78,.55);
-    background:rgba(242,193,78,.08);
+    padding:18px 14px 16px;
+    border-radius:16px;
+    border:2px solid rgba(242,193,78,.85);
+    background:
+      radial-gradient(30px 30px at 0% 0%, rgba(242,193,78,.22), transparent 72%),
+      radial-gradient(30px 30px at 100% 0%, rgba(255,255,255,.16), transparent 72%),
+      radial-gradient(30px 30px at 0% 100%, rgba(212,52,42,.20), transparent 72%),
+      radial-gradient(30px 30px at 100% 100%, rgba(28,112,74,.26), transparent 72%),
+      linear-gradient(180deg, rgba(9,32,22,.94), rgba(5,20,14,.96));
+    box-shadow:0 10px 26px rgba(0,0,0,.5), inset 0 0 26px rgba(242,193,78,.07);
+    overflow:hidden; /* bloquea cualquier desborde horizontal */
   }
   .greeting.show{display:block;animation:dedIn .6s cubic-bezier(.2,1.1,.4,1);}
-  .greeting b{color:#ffe9b0;}
+
+  /* Cadena de luces suaves sobre el borde del recuadro */
+  .greeting::before{
+    content:"";
+    position:absolute;
+    inset:5px;
+    border:2px dotted rgba(255,236,180,.55);
+    border-radius:11px;
+    pointer-events:none;
+    z-index:0;
+    animation:lightBlink 3.4s ease-in-out infinite;
+  }
+  @keyframes lightBlink{
+    0%,100%{opacity:.4;border-color:rgba(255,236,180,.45);}
+    50%{opacity:1;border-color:rgba(255,244,212,.95);}
+  }
+
+  /* Luz de ambiente en las cuatro esquinas: dorado, blanco, rojo y verde */
+  .greeting::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:14px;
+    pointer-events:none;
+    z-index:0;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(242,193,78,.24), transparent 46%),
+      radial-gradient(circle at 100% 0%, rgba(255,255,255,.18), transparent 46%),
+      radial-gradient(circle at 0% 100%, rgba(212,52,42,.22), transparent 46%),
+      radial-gradient(circle at 100% 100%, rgba(28,112,74,.26), transparent 46%);
+    animation:glowPulse 4.4s ease-in-out infinite;
+  }
+  @keyframes glowPulse{0%,100%{opacity:.65;}50%{opacity:1;}}
+
+  /* Destellos-estrella en dos esquinas (CSS puro, sin emoji) */
+  .g-star{
+    position:absolute;
+    z-index:2;
+    width:20px;height:20px;
+    pointer-events:none;
+    background:linear-gradient(180deg,#fff8e0,#f2c14e);
+    clip-path:polygon(50% 0%,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0% 50%,39% 39%);
+    filter:drop-shadow(0 0 7px rgba(242,193,78,.95));
+    animation:twinkle 2.8s ease-in-out infinite;
+  }
+  .g-star.tl{top:8px;left:10px;}
+  .g-star.br{bottom:8px;right:10px;animation-delay:1.4s;}
+
+  /* Texto del saludo: felicitacion, nombre protagonista, mensaje y firma */
+  .g-hi{
+    position:relative;
+    z-index:1;
+    display:block;
+    font-size:clamp(15px,4.4vw,18px);
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#ffe9b0;
+  }
+  .g-name{
+    position:relative;
+    z-index:1;
+    display:block;
+    margin:8px auto 6px;
+    max-width:100%;
+    font-size:clamp(30px,9vw,44px);
+    line-height:1.12;
+    font-weight:800;
+    color:#fff4d8;
+    text-align:center;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    text-shadow:0 2px 10px rgba(0,0,0,.55), 0 0 20px rgba(242,193,78,.5), 0 0 42px rgba(242,193,78,.22);
+    animation:nameIn .55s cubic-bezier(.2,1.1,.4,1) both;
+  }
+  @keyframes nameIn{
+    0%{opacity:0;transform:translateY(7px) scale(.96);}
+    100%{opacity:1;transform:none;}
+  }
+  .g-msg{
+    position:relative;
+    z-index:1;
+    display:block;
+    margin:0 auto;
+    max-width:34em;
+    font-size:clamp(14px,4vw,16.5px);
+    color:#f3ead2;
+  }
+  .g-sign{
+    position:relative;
+    z-index:1;
+    display:block;
+    margin-top:10px;
+    font-size:11.5px;
+    letter-spacing:.5px;
+    color:rgba(247,221,156,.55);
+    opacity:.9;
+  }
+
+  /* Nombre del destinatario en tarjetas y modales: chip dorado elegante */
+  .name-hl{
+    display:inline-block;
+    max-width:100%;
+    padding:2px 12px;
+    margin:1px 3px;
+    font-size:1.06em;
+    font-weight:700;
+    color:#fff3d6;
+    background:linear-gradient(180deg, rgba(242,193,78,.16), rgba(242,193,78,.05));
+    border:1.5px solid rgba(242,193,78,.65);
+    border-radius:12px;
+    box-shadow:0 0 14px rgba(242,193,78,.25), inset 0 0 10px rgba(242,193,78,.08);
+    text-shadow:0 1px 6px rgba(0,0,0,.55), 0 0 10px rgba(242,193,78,.4);
+    letter-spacing:.3px;
+    vertical-align:middle;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    animation:nameIn .5s cubic-bezier(.2,1.1,.4,1) both;
+  }
 
   /* ---- Modal de bienvenida / tarjeta destacada ---- */
   .overlay{
@@ -399,15 +526,14 @@
     font-size:12.5px;
     color:#ffb3a8;
   }
-  .w-sign{
-    position:relative;
-    z-index:1;
+  /* Firma del autor en el modal: pequena y en segundo plano */
+  .w-author{
     display:block;
-    margin-top:12px;
-    font-size:10.5px;
-    letter-spacing:1.6px;
-    text-transform:uppercase;
-    color:rgba(247,221,156,.7);
+    margin-top:5px;
+    font-size:11px;
+    letter-spacing:.5px;
+    color:rgba(247,221,156,.5);
+    font-weight:400;
   }
 
   /* ---- Panel de administrador (?admin=1) ---- */
@@ -648,9 +774,13 @@
     text-wrap:balance;
   }
   #dedMsg b{
-    color:var(--gold);
-    letter-spacing:.4px;
-    text-shadow:0 0 12px rgba(242,193,78,.55);
+    /* Firma del autor: discreta, sin brillo ni dorado */
+    color:#93ab9e;
+    font-weight:600;
+    font-size:.9em;
+    letter-spacing:.2px;
+    text-shadow:none;
+    opacity:.78;
   }
 
   .chips{
@@ -740,6 +870,7 @@
     padding-top:6px;
   }
   footer b{color:var(--gold-soft);font-weight:600;}
+  .foot-sign{color:#6c8a7b;font-weight:400;opacity:.7;letter-spacing:.3px;}
 
   #confetti{
     position:fixed;
@@ -760,6 +891,7 @@
     #result.pop{animation:none;}
     .dedication.show{animation:none;}
     .greeting.show{animation:none;}
+    .g-name,.name-hl,.g-star,.greeting::before,.greeting::after{animation:none;}
     .dedication::after{animation:none;display:none;}
     .ded-top .star{animation:none;}
     .welcome-card{animation:none;}
@@ -928,7 +1060,6 @@
       <button class="w-primary" id="wStart" type="button">Empezar a girar 🎁</button>
       <button class="w-skip" id="wSkip" type="button">Continuar sin nombre</button>
     </div>
-    <span class="w-sign">Con cariño, Bayron Abel</span>
   </div>
 </div>
 
@@ -993,7 +1124,7 @@
     <p class="admin-note" id="adminNote" aria-live="polite"></p>
   </section>
 
-  <footer>Un pequeño detalle digital para compartir la magia de estas fechas.<br><b>¡Feliz Navidad y un espectacular 2027! 🎄 | Bayron Abel</footer>
+  <footer>Un pequeño detalle digital para compartir la magia de estas fechas.<br><b>¡Feliz Navidad y un espectacular 2027! 🎄</b> <span class="foot-sign">Bayron Abel</span></footer>
 </div>
 
 <script>
@@ -1086,7 +1217,7 @@ var PHRASES = [
     }
   }
 
-  var recipient = readNameParam() || readParam("para");
+  var recipient = readNameParam() || readParam("para") || readParam("nombre") || readParam("name");
   var isAdmin = readParam("admin") === "1";
 
   var AUTHOR = "Bayron Abel";
@@ -1097,6 +1228,29 @@ var PHRASES = [
 
   function greetingLine() {
     return recipient ? "¡Feliz Navidad, " + recipient + "!" : "¡Feliz Navidad!";
+  }
+
+  /* Nodo del saludo con el nombre del destinatario en recuadro navideño
+     (adornos y resaltado los aporta el CSS de .name-hl) */
+  function greetingNode() {
+    var frag = document.createDocumentFragment();
+    if (recipient) {
+      var pre = document.createElement("span");
+      pre.textContent = "¡Feliz Navidad, ";
+      frag.appendChild(pre);
+      var nm = document.createElement("span");
+      nm.className = "name-hl";
+      nm.textContent = recipient;
+      frag.appendChild(nm);
+      var post = document.createElement("span");
+      post.textContent = "!";
+      frag.appendChild(post);
+    } else {
+      var plain = document.createElement("span");
+      plain.textContent = "¡Feliz Navidad!";
+      frag.appendChild(plain);
+    }
+    return frag;
   }
 
   function dedicationText() {
@@ -1127,16 +1281,41 @@ var PHRASES = [
     reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch (e) {}
 
-  /* ---------------- Saludo inicial (variación: felices fiestas) ---------------- */
+  /* ---------------- Saludo inicial: nombre protagonista ---------------- */
   function renderGreeting() {
     if (!recipient) return;
     greetingEl.textContent = "";
-    var line = document.createElement("span");
-    line.textContent = greetingLine() + " ";
-    greetingEl.appendChild(line);
-    var wish = document.createElement("b");
-    wish.textContent = WISH_FIESTAS + " 🎄";
-    greetingEl.appendChild(wish);
+
+    var hi = document.createElement("span");
+    hi.className = "g-hi";
+    hi.textContent = "¡Feliz Navidad!";
+    greetingEl.appendChild(hi);
+
+    var nm = document.createElement("span");
+    nm.className = "g-name";
+    nm.textContent = recipient;
+    greetingEl.appendChild(nm);
+
+    var msg = document.createElement("span");
+    msg.className = "g-msg";
+    msg.textContent = WISH_FIESTAS.split(".")[0] + ".";
+    greetingEl.appendChild(msg);
+
+    var sig = document.createElement("span");
+    sig.className = "g-sign";
+    sig.textContent = "Con mis mejores deseos, " + AUTHOR;
+    greetingEl.appendChild(sig);
+
+    /* Adornos: destellos-estrella en dos esquinas (CSS puro, sin emoji) */
+    var star1 = document.createElement("span");
+    star1.className = "g-star tl";
+    star1.setAttribute("aria-hidden", "true");
+    greetingEl.appendChild(star1);
+    var star2 = document.createElement("span");
+    star2.className = "g-star br";
+    star2.setAttribute("aria-hidden", "true");
+    greetingEl.appendChild(star2);
+
     greetingEl.classList.add("show");
   }
 
@@ -1144,9 +1323,8 @@ var PHRASES = [
   function renderDedication() {
     dedMsgEl.textContent = "";
     if (recipient) {
-      var hi = document.createElement("span");
-      hi.textContent = greetingLine() + " ";
-      dedMsgEl.appendChild(hi);
+      dedMsgEl.appendChild(greetingNode());
+      dedMsgEl.appendChild(document.createTextNode(" "));
     }
     var mid = document.createElement("span");
     mid.textContent = WISH_ANO.substring(0, WISH_ANO.lastIndexOf(AUTHOR));
@@ -1574,7 +1752,9 @@ var PHRASES = [
   }
 
   function setResultText(txt, idle) {
-    resultEl.textContent = txt;
+    resultEl.textContent = "";
+    if (txt && txt.nodeType) resultEl.appendChild(txt);
+    else resultEl.textContent = txt;
     if (idle) {
       resultEl.classList.add("idle");
     } else {
@@ -1583,10 +1763,13 @@ var PHRASES = [
   }
 
   function idleText() {
-    if (recipient) {
-      return greetingLine() + " Toca GIRAR y descubre qué te toca esta Navidad.";
-    }
-    return "Toca GIRAR y descubre qué te toca esta Navidad.";
+    /* Devuelve un nodo para poder resaltar el nombre del destinatario */
+    var frag = document.createDocumentFragment();
+    if (recipient) frag.appendChild(greetingNode());
+    var tip = document.createElement("span");
+    tip.textContent = " Toca GIRAR y descubre qué te toca esta Navidad.";
+    frag.appendChild(tip);
+    return frag;
   }
 
   function resetCard() {
@@ -1896,16 +2079,21 @@ var PHRASES = [
 
   function openWelcome() {
     askMode = !recipient;
-    wTitle.textContent = recipient ? greetingLine() : "¡Feliz Navidad!";
+    wTitle.textContent = "";
+    if (recipient) wTitle.appendChild(greetingNode());
+    else wTitle.textContent = "¡Feliz Navidad!";
     wMsg.textContent = "";
-    if (recipient) {
-      wMsg.appendChild(document.createTextNode(greetingLine() + " "));
-    } else {
+    if (!recipient) {
       wMsg.appendChild(document.createTextNode("Gira la ruleta navideña y descubre tu reto, brindis o propósito. "));
     }
+    var msgPart = WISH.substring(0, WISH.lastIndexOf(AUTHOR)).replace(/[,\s]+$/, "") + ".";
     var wish = document.createElement("b");
-    wish.textContent = WISH + " 🎄";
+    wish.textContent = msgPart;
     wMsg.appendChild(wish);
+    var wAuthor = document.createElement("span");
+    wAuthor.className = "w-author";
+    wAuthor.textContent = AUTHOR;
+    wMsg.appendChild(wAuthor);
 
     wAsk.classList.toggle("show", askMode);
     wStart.textContent = askMode ? "Aceptar y girar 🎅" : "Empezar a girar 🎁";
