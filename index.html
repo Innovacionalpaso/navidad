@@ -179,6 +179,14 @@
     line-height:1.4;
     color:var(--muted);
   }
+  /* Iconos de la esquina superior derecha: sonido arriba, pantalla completa debajo */
+  .corner-btns{
+    flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:flex-end;
+  }
   #muteBtn{
     flex:0 0 auto;
     width:52px;height:52px;
@@ -469,6 +477,10 @@
     display:grid;
     place-items:center;
     flex:0 0 auto;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+    -webkit-user-select:none;
   }
   .pointer{
     position:absolute;
@@ -763,7 +775,10 @@
 <body>
 <canvas id="bgFx" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<audio id="bgMusic" src="Navidad_Instrumental.ogg" loop preload="auto" aria-hidden="true"></audio>
+<audio id="bgMusic" loop preload="auto" aria-hidden="true">
+  <source src="Navidad_Instrumental.ogg" type="audio/ogg">
+  <source src="Navidad Instrumental.mp3" type="audio/mpeg">
+</audio>
 
 <!-- ===== Santa Claus cruzando el cielo en su trineo con los renos (SVG) ===== -->
 <div class="santa" aria-hidden="true">
@@ -921,15 +936,17 @@
   <header>
     <div class="titles">
       <h1>Ruleta Navideña<span>: brindis, retos y propósitos</span></h1>
-      <p class="sub">Gira, recibe tu suerte y mándala al grupo. Sin excusas y con muchos pristiños.</p>
+      <p class="sub">Gira, acepta tu destino y compártelo en un grupo. Sin excusas y con un buen vaso de rompope.</p>
     </div>
-    <button id="muteBtn" type="button" aria-label="Silenciar sonido" aria-pressed="true">🔊</button>
-    <button id="fsBtn" type="button" aria-label="Activar pantalla completa" title="Pantalla completa">
-      <svg class="fs-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-        <path class="fs-in" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-        <path class="fs-out" d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
-      </svg>
-    </button>
+    <div class="corner-btns">
+      <button id="muteBtn" type="button" aria-label="Silenciar sonido" aria-pressed="true">🔊</button>
+      <button id="fsBtn" type="button" aria-label="Activar pantalla completa" title="Pantalla completa">
+        <svg class="fs-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path class="fs-in" d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+          <path class="fs-out" d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <p class="greeting" id="greeting" aria-live="polite"></p>
@@ -976,7 +993,7 @@
     <p class="admin-note" id="adminNote" aria-live="polite"></p>
   </section>
 
-  <footer>Hecha para reír un rato en buena compañía.<br><b>Felices fiestas y un espectacular Año Nuevo — Bayron Abel</b><br>¡Feliz Navidad! 🎄</footer>
+  <footer>Hecha para reír un rato en buena compañía.<br><b>Felices fiestas y un espectacular Año Nuevo | Bayron Abel</b><br>¡Feliz Navidad y un Próspero 2027! 🎄</footer>
 </div>
 
 <script>
@@ -984,36 +1001,43 @@
   "use strict";
 
   /* ---------------- Datos ---------------- */
-  var PHRASES = [
-    { t: "Te toca llevar el postre a la próxima reunión. Sin excusas y sin comprarlo de camino.", c: "retos" },
-    { t: "Canta el estribillo de «Noche de Paz» con voz de ópera, delante de todos.", c: "retos" },
-    { t: "Manda un audio de diez segundos imitando a Papá Noel pidiendo el wifi.", c: "retos" },
-    { t: "Cuenta tu peor anécdota navideña en veinte segundos. ¡El cronómetro arranca ya!", c: "retos" },
-    { t: "Baila «Jingle Bells» con la coreografía más ridícula que se te ocurra.", c: "retos" },
-    { t: "Escribe un poema de cuatro versos dedicado a los pristiños. Rima obligatoria.", c: "retos" },
-    { t: "Hazte una foto con algo rojo en la cabeza y súbela al chat del grupo.", c: "retos" },
-    { t: "Llama a tu familiar más cercano o a un amigo o amiga y dile «¡Feliz Navidad!» con acento de otro país.", c: "retos" },
-    { t: "Baila un pasillo navideño en el salón, aunque no sepas ni un paso.", c: "retos" },
-    { t: "Cuenta una chistosería navideña y haz reír a toda la mesa.", c: "retos" },
-    { t: "Brindis obligatorio en la próxima reunión. ¡Por los que faltan y por los que están!", c: "brindis" },
-    { t: "Levanta el vaso y brinda por la persona que más te hace reír. Dilo en alto.", c: "brindis" },
-    { t: "Brindis de quince segundos por el año que viene, sin repetir ni una palabra.", c: "brindis" },
-    { t: "Brinda por el postre: el verdadero protagonista de la cena.", c: "brindis" },
-    { t: "Brindis express: «¡Por nosotros, que ya nos aguantamos!».", c: "brindis" },
-    { t: "Brinda por la siesta de después de comer. Sagrada e irrenunciable.", c: "brindis" },
-    { t: "Brindis por quien lava los platos. Ese héroe sin capa.", c: "brindis" },
-    { t: "Brindis con lo que tengas a mano, aunque sea agua del grifo. Va por todos los buenos.", c: "brindis" },
-    { t: "Propósito: aprender a decir «no» sin dar tres explicaciones.", c: "propositos" },
-    { t: "Propósito: escribirle más seguido a tu familiar más cercano, aunque sea con un emoji.", c: "propositos" },
-    { t: "Propósito: dejar el celular en otra habitación durante la cena.", c: "propositos" },
-    { t: "Propósito: cocinar algo nuevo cada mes, aunque salga comido.", c: "propositos" },
-    { t: "Propósito: dormir más y quejarte menos.", c: "propositos" },
-    { t: "Propósito: mandar menos memes y más audios de voz.", c: "propositos" },
-    { t: "Propósito: caminar veinte minutos al día y no contarlo en las redes.", c: "propositos" },
-    { t: "Propósito: ahorrar para un viaje y no gastarlo en bobadas.", c: "propositos" },
-    { t: "Propósito: regalar algo hecho a mano, aunque no salga perfecto pero sí del corazón.", c: "propositos" },
-    { t: "Propósito: ver una película navideña con los tuyos, todos sin celulares.", c: "propositos" }
-  ];
+var PHRASES = [
+  // ---------- RETOS ----------
+  { t: "Imita con gestos y todo a ese familiar o amigo que, después del tercer canelazo, se pone intenso a arreglar el mundo y a dar consejos de vida.", c: "retos" },
+  { t: "Canta «Noche de Paz» como ópera, pero con la dramatización de quien acaba de pisar un Lego descalzo.", c: "retos" },
+  { t: "Envía una selfie con tu mejor cara de Grinch junto al objeto más navideño que tengas cerca y escribe un mensaje odiando la Navidad.", c: "retos" },
+  { t: "Baila «Jingle Bells» como si se te hubiera metido una hormiga bajo la ropa y tuvieras que sacártela sin que nadie se dé cuenta.", c: "retos" },
+  { t: "Escribe un poema de cuatro versos a los pristiños. Rima obligatoria y lágrima opcional.", c: "retos" },
+  { t: "Ponte algo rojo en la cabeza (sirve el calzón de la suerte, sin juzgar), tómate una foto seria y súbela al chat de la familia o de los amigos.", c: "retos" },
+  { t: "Llama a un familiar o amigo y dile «¡Feliz Navidad!» con acento argentino, mexicano o de narrador de fútbol, sin soltar la risa. Si te ríes, pierdes y pagas la próxima ronda.", c: "retos" },
+  { t: "Baila un pasillo en el sitio donde estés ahora mismo, con la elegancia de un pingüino que pisó hielo y la seriedad de quien va a recibir un premio.", c: "retos" },
+  { t: "Cuenta un chiste navideño. Si nadie se ríe, te toca repartir abrazos como penitencia.", c: "retos" },
+  { t: "Anuncia la cena como narrador de fútbol, relatando cada plato que llega a la mesa y gritando «¡GOOOOL!» cuando alguien se sirva el primer bocado.", c: "retos" },
+
+  // ---------- BRINDIS ----------
+  { t: "Brindemos por los que faltan y por los que están. ¡Y también por los que están, pero se hacen los dormidos para no lavar!", c: "brindis" },
+  { t: "Levanta el vaso y brinda por quien más te hace reír, aunque casi nunca sea a propósito.", c: "brindis" },
+  { t: "Brindis de quince segundos por el año que viene, sin repetir palabra y sin decir «salud» a lo bruto.", c: "brindis" },
+  { t: "Brinda por el postre, el verdadero protagonista de la cena. La cena fue solo el calentamiento.", c: "brindis" },
+  { t: "¡Brindemos por esta mesa, donde se come por dos, se habla por tres y se dice «solo un poquito más» por cuatro! Que el pantalón aguante hasta enero.", c: "brindis" },
+  { t: "Brinda por la siesta de después de comer: sagrada, obligatoria y con ronquido incluido.", c: "brindis" },
+  { t: "Un brindis por el valiente que hoy lava los platos. El verdadero héroe de la Navidad que sacrifica sus manos para que los demás podamos irnos a dormir. ¡Salud!", c: "brindis" },
+  { t: "Brinda por tu cuenta bancaria, que sobrevivió a diciembre. Un minuto de silencio por ella... ¡y a beber se ha dicho!", c: "brindis" },
+  { t: "Un brindis por nuestra dieta: que descanse en paz hasta el 2 de enero. ¡Se va con honores!", c: "brindis" },
+  { t: "Brinda con lo que tengas a mano, aunque sea agua de la llave. ¡Con el espíritu navideño de hoy, hasta el agua sabe a champán!", c: "brindis" },
+
+  // ---------- PROPÓSITOS ----------
+  { t: "Propósito: aprender a decir «no» a un segundo plato de pristiños... aunque sea una sola vez en el año y con testigos.", c: "propositos" },
+  { t: "Propósito: escribirle más seguido a un familiar o amigo, aunque sea con un emoji. Sí, el del gatito también cuenta.", c: "propositos" },
+  { t: "Propósito: dejar el celular en otra habitación durante la cena. Si te da ansiedad, respira, que nadie se murió por un visto.", c: "propositos" },
+  { t: "Propósito: cocinar algo nuevo cada mes, aunque salga incomible. Para eso existe el delivery.", c: "propositos" },
+  { t: "Propósito: dormir más y quejarte menos. Meta realista: dormir 8 horas seguidas y quejarte solo los 8 minutos que dura el despertador.", c: "propositos" },
+  { t: "Propósito: mandar menos memes y más audios. Alguien en tu grupo aún no entiende por qué una señora le grita a un gato frente a una ensalada", c: "propositos" },
+  { t: "Propósito: caminar 20 minutos al día sin publicar el mapa de la ruta. Nadie necesita saber que diste tres vueltas a la manzana", c: "propositos" },
+  { t: "Propósito: aahorrar para viajar y cerrar las apps de compras a medianoche. Tu futuro yo prefiere la playa antes que otra freidora de aire agarrando polvo.", c: "propositos" },
+  { t: "Propósito: hacer un regalo a mano. Si queda feo, le pones una etiqueta que diga «pieza única de arte abstracto» y listo.", c: "propositos" },
+  { t: "Propósito: ver una película navideña con los tuyos, sin celulares. Sí, hasta el final y sin quedarte dormido en la primera escena.", c: "propositos" }
+];
 
   var CAT_LABEL = { retos: "Reto", brindis: "Brindis", propositos: "Propósito" };
 
@@ -1346,7 +1370,7 @@
     }
   };
 
-  /* ---------------- Música de fondo: "Navidad_Instrumental.ogg" ---------------- */
+  /* ---------------- Musica de fondo: Navidad_Instrumental.ogg (mp3 de respaldo para Safari/iOS) ---------------- */
   var musicEl = document.getElementById("bgMusic");
   var musicFailed = false;
 
@@ -1776,12 +1800,34 @@
   }
   document.addEventListener("pointerdown", firstTouch, { once: true });
   document.addEventListener("touchstart", firstTouch, { once: true, passive: true });
+  document.addEventListener("click", firstTouch, { once: true });
+  document.addEventListener("touchend", firstTouch, { once: true, passive: true });
   document.addEventListener("keydown", firstTouch, { once: true });
 
-  /* ---------------- Boton de pantalla completa (solo voluntario) ---------------- */
+  /* ---------------- Pantalla completa: botones de bienvenida + boton discreto ---------------- */
   var fsBtn = document.getElementById("fsBtn");
   function fsActive() {
-    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+  }
+  function goFullscreen() {
+    try {
+      if (fsActive()) return;
+      var el = document.documentElement;
+      var reqFs = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen || el.mozRequestFullScreen;
+      if (typeof reqFs === "function") {
+        var p = reqFs.call(el);
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function leaveFullscreen() {
+    try {
+      var exFs = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen || document.mozCancelFullScreen;
+      if (typeof exFs === "function") {
+        var p2 = exFs.call(document);
+        if (p2 && typeof p2.catch === "function") p2.catch(function () {});
+      }
+    } catch (e) {}
   }
   function syncFsBtn() {
     var on = fsActive();
@@ -1790,26 +1836,13 @@
     fsBtn.setAttribute("title", on ? "Salir de pantalla completa" : "Pantalla completa");
   }
   fsBtn.addEventListener("click", function () {
-    try {
-      if (fsActive()) {
-        var exitFs = document.exitFullscreen || document.webkitExitFullscreen;
-        if (typeof exitFs === "function") {
-          var pe = exitFs.call(document);
-          if (pe && typeof pe.catch === "function") pe.catch(function () {});
-        }
-      } else {
-        var el = document.documentElement;
-        var reqFs = el.requestFullscreen || el.webkitRequestFullscreen;
-        if (typeof reqFs === "function") {
-          var pr = reqFs.call(el);
-          if (pr && typeof pr.catch === "function") pr.catch(function () {});
-        }
-      }
-    } catch (e) {}
+    if (fsActive()) leaveFullscreen();
+    else goFullscreen();
     syncFsBtn();
   });
   document.addEventListener("fullscreenchange", syncFsBtn);
   document.addEventListener("webkitfullscreenchange", syncFsBtn);
+  document.addEventListener("msfullscreenchange", syncFsBtn);
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
@@ -1828,6 +1861,9 @@
   });
 
   spinBtn.addEventListener("click", spin);
+  /* La ruleta tambien gira al presionar su imagen (el boton sigue existiendo).
+     spin() ya se protege con "spinning", asi que no hay dobles giros. */
+  document.querySelector(".wheel-wrap").addEventListener("click", spin);
 
   /* ---------------- Modal de bienvenida ---------------- */
   var welcomeEl = document.getElementById("welcome");
@@ -1890,6 +1926,9 @@
   wStart.addEventListener("click", function () {
     Sound.unlock();
     Sound.click();
+    goFullscreen();
+    syncFsBtn();
+    if (!Sound.muted) startMusic();
     if (askMode) {
       var v = sanitizeName(wName.value, 24);
       if (!v) {
@@ -1905,6 +1944,9 @@
   wSkip.addEventListener("click", function () {
     Sound.unlock();
     Sound.click();
+    goFullscreen();
+    syncFsBtn();
+    if (!Sound.muted) startMusic();
     closeWelcome();
   });
 
@@ -2000,6 +2042,10 @@
   resetCard();
   renderGreeting();
   wheel.style.transform = "rotate(0deg)";
+  /* Autoplay al primer segundo: si el navegador lo bloquea (politica de
+     autoplay), el .catch() de startMusic() lo descarta sin errores de
+     consola y se reintenta en el primer clic/toque y en los botones
+     de bienvenida (dentro de gesto del usuario, valido tambien en iOS) */
   startMusic();
   openWelcome();
 })();
